@@ -1,0 +1,8 @@
+{
+  "runtime": "typescript",
+  "platformVersion": 31,
+  "entry": "client/dist/index.html",
+  "name": "SPK Prioritas Perbaikan Fitur SIAT - TOPSIS",
+  "slug": "spk-prioritas-perbaikan-fitur-siat-topsis",
+  "managedCronJobs": []
+}
