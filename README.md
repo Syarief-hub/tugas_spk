@@ -11,7 +11,7 @@ TOPSIS dilakukan oleh script Python.
 
 ## Teknologi
 
-- **Laravel 11** dengan **PHP 8.2+** — routing, controller, Blade, Eloquent ORM
+- **Laravel 13** dengan **PHP 8.3+** — routing, controller, Blade, Eloquent ORM
 - **Python 3** (standard library saja, tanpa numpy/pandas) — mesin TOPSIS di `python/topsis.py`
 - **SQLite** (bawaan/default) atau **MySQL** — basis data
 - Validasi dan proses eksternal: Symfony Process (bagian dari Laravel)
@@ -45,7 +45,7 @@ Format input/output JSON didokumentasikan lengkap di kepala berkas
 
 ## Instalasi di Windows (Laragon/XAMPP)
 
-Syarat: PHP 8.2+, Composer, dan Python 3 terpasang dan dapat dipanggil dari
+Syarat: PHP 8.3+, Composer, dan Python 3 terpasang dan dapat dipanggil dari
 terminal (`python --version`).
 
 ```bat
@@ -72,7 +72,7 @@ php artisan db:seed --class=SampleDataSeeder
 
 ## Instalasi di Linux
 
-Syarat: PHP 8.2+ beserta ekstensi yang dibutuhkan Laravel, Composer, Python 3.
+Syarat: PHP 8.3+ beserta ekstensi yang dibutuhkan Laravel, Composer, Python 3.
 
 ```bash
 cd spk-siat-topsis
