@@ -3,43 +3,57 @@
 @section('title', 'Matriks Keputusan')
 
 @section('content')
-    <h1>Matriks Keputusan</h1>
+    <div class="page-head">
+        <div>
+            <h1>Matriks Keputusan</h1>
+            <p class="sub">Isi nilai setiap alternatif (baris) untuk setiap kriteria (kolom), lalu simpan.</p>
+        </div>
+    </div>
 
     @if ($criteria->isEmpty() || $alternatives->isEmpty())
-        <p class="muted">Isi <a href="{{ route('criteria.index') }}">kriteria</a> dan
-           <a href="{{ route('alternatives.index') }}">alternatif</a> terlebih dahulu.</p>
+        <div class="card"><p class="muted" style="margin:0">Isi <a href="{{ route('criteria.index') }}">kriteria</a> dan
+           <a href="{{ route('alternatives.index') }}">alternatif</a> terlebih dahulu.</p></div>
     @else
-        <p class="muted">Isi nilai setiap alternatif (baris) untuk setiap kriteria (kolom), lalu simpan.</p>
         <form method="POST" action="{{ route('scores.store') }}">
             @csrf
-            <table>
-                <thead>
-                    <tr>
-                        <th>Alternatif</th>
-                        @foreach ($criteria as $criterion)
-                            <th class="num">{{ $criterion->code }}<br>
-                                <small class="muted">{{ $criterion->name }} ({{ $criterion->attribute }})</small>
-                            </th>
-                        @endforeach
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($alternatives as $alternative)
+            <div class="table-wrap">
+                <table>
+                    <thead>
                         <tr>
-                            <td><strong>{{ $alternative->code }}</strong> — {{ $alternative->name }}</td>
+                            <th>Alternatif</th>
                             @foreach ($criteria as $criterion)
-                                <td>
-                                    <input type="number" step="any" min="0" required
-                                           name="scores[{{ $alternative->id }}][{{ $criterion->id }}]"
-                                           value="{{ old("scores.{$alternative->id}.{$criterion->id}", $scores["{$alternative->id}-{$criterion->id}"] ?? '') }}">
-                                </td>
+                                <th class="num">{{ $criterion->code }}<br>
+                                    <small style="text-transform:none; letter-spacing:0">{{ $criterion->name }}
+                                        @if ($criterion->attribute === 'benefit')
+                                            <span class="badge badge-benefit">Benefit</span>
+                                        @else
+                                            <span class="badge badge-cost">Cost</span>
+                                        @endif
+                                    </small>
+                                </th>
                             @endforeach
                         </tr>
-                    @endforeach
-                </tbody>
-            </table>
-            <p><button class="btn" type="submit">Simpan Matriks</button>
-               <a class="btn" href="{{ route('topsis.index') }}">Hitung TOPSIS</a></p>
+                    </thead>
+                    <tbody>
+                        @foreach ($alternatives as $alternative)
+                            <tr>
+                                <td><span class="chip">{{ $alternative->code }}</span> <strong>{{ $alternative->name }}</strong></td>
+                                @foreach ($criteria as $criterion)
+                                    <td>
+                                        <input type="number" step="any" min="0" required
+                                               name="scores[{{ $alternative->id }}][{{ $criterion->id }}]"
+                                               value="{{ old("scores.{$alternative->id}.{$criterion->id}", $scores["{$alternative->id}-{$criterion->id}"] ?? '') }}">
+                                    </td>
+                                @endforeach
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            <div class="form-actions">
+                <button class="btn" type="submit">Simpan Matriks</button>
+                <a class="btn btn-ghost" href="{{ route('topsis.index') }}">Hitung TOPSIS</a>
+            </div>
         </form>
     @endif
 @endsection

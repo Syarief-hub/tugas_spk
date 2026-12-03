@@ -3,8 +3,12 @@
 @section('title', 'Hasil TOPSIS')
 
 @section('content')
-    <h1>Hasil Perhitungan TOPSIS</h1>
-    <p class="muted">Seluruh angka di halaman ini dihitung oleh mesin TOPSIS Python.</p>
+    <div class="page-head">
+        <div>
+            <h1>Hasil Perhitungan TOPSIS</h1>
+            <p class="sub">Seluruh angka di halaman ini dihitung oleh mesin TOPSIS Python dan ditampilkan langkah demi langkah.</p>
+        </div>
+    </div>
 
     @php
         $fmt = fn ($v) => number_format((float) $v, 4, ',', '.');
@@ -12,112 +16,145 @@
         $altByCode = $alternatives->keyBy('code');
     @endphp
 
-    <h2>Langkah 1 — Matriks Keputusan</h2>
-    <table>
-        <thead>
-            <tr><th>Alternatif</th>
-                @foreach ($criteria as $criterion)
-                    <th class="num">{{ $criterion->code }} ({{ $criterion->attribute }}, bobot {{ rtrim(rtrim(number_format($criterion->weight, 2, ',', '.'), '0'), ',') }}%)</th>
-                @endforeach
-            </tr>
-        </thead>
-        <tbody>
-            @foreach ($alternatives as $alternative)
-                <tr>
-                    <td><strong>{{ $alternative->code }}</strong> — {{ $alternative->name }}</td>
-                    @foreach ($critCodes as $code)
-                        <td class="num">{{ $fmt($result['decision_matrix'][$alternative->code][$code] ?? 0) }}</td>
+    <div class="card">
+        <h2>Langkah 1 — Matriks Keputusan</h2>
+        <div class="table-wrap" style="margin-bottom:0">
+            <table>
+                <thead>
+                    <tr><th>Alternatif</th>
+                        @foreach ($criteria as $criterion)
+                            <th class="num">{{ $criterion->code }}
+                                @if ($criterion->attribute === 'benefit')
+                                    <span class="badge badge-benefit">B</span>
+                                @else
+                                    <span class="badge badge-cost">C</span>
+                                @endif
+                                <br><small style="text-transform:none; letter-spacing:0">bobot {{ rtrim(rtrim(number_format($criterion->weight, 2, ',', '.'), '0'), ',') }}%</small>
+                            </th>
+                        @endforeach
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($alternatives as $alternative)
+                        <tr>
+                            <td><span class="chip">{{ $alternative->code }}</span> <strong>{{ $alternative->name }}</strong></td>
+                            @foreach ($critCodes as $code)
+                                <td class="num">{{ $fmt($result['decision_matrix'][$alternative->code][$code] ?? 0) }}</td>
+                            @endforeach
+                        </tr>
                     @endforeach
-                </tr>
-            @endforeach
-        </tbody>
-    </table>
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-    <h2>Langkah 2 — Matriks Ternormalisasi (R)</h2>
-    <table>
-        <thead>
-            <tr><th>Alternatif</th>
-                @foreach ($critCodes as $code)<th class="num">{{ $code }}</th>@endforeach
-            </tr>
-        </thead>
-        <tbody>
-            @foreach ($alternatives as $alternative)
-                <tr>
-                    <td><strong>{{ $alternative->code }}</strong></td>
-                    @foreach ($critCodes as $code)
-                        <td class="num">{{ $fmt($result['normalized_matrix'][$alternative->code][$code] ?? 0) }}</td>
+    <div class="card">
+        <h2>Langkah 2 — Matriks Ternormalisasi (R)</h2>
+        <div class="table-wrap" style="margin-bottom:0">
+            <table>
+                <thead>
+                    <tr><th>Alternatif</th>
+                        @foreach ($critCodes as $code)<th class="num">{{ $code }}</th>@endforeach
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($alternatives as $alternative)
+                        <tr>
+                            <td><span class="chip">{{ $alternative->code }}</span></td>
+                            @foreach ($critCodes as $code)
+                                <td class="num">{{ $fmt($result['normalized_matrix'][$alternative->code][$code] ?? 0) }}</td>
+                            @endforeach
+                        </tr>
                     @endforeach
-                </tr>
-            @endforeach
-        </tbody>
-    </table>
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-    <h2>Langkah 3 — Matriks Ternormalisasi Terbobot (Y)</h2>
-    <table>
-        <thead>
-            <tr><th>Alternatif</th>
-                @foreach ($critCodes as $code)<th class="num">{{ $code }}</th>@endforeach
-            </tr>
-        </thead>
-        <tbody>
-            @foreach ($alternatives as $alternative)
-                <tr>
-                    <td><strong>{{ $alternative->code }}</strong></td>
-                    @foreach ($critCodes as $code)
-                        <td class="num">{{ $fmt($result['weighted_matrix'][$alternative->code][$code] ?? 0) }}</td>
+    <div class="card">
+        <h2>Langkah 3 — Matriks Ternormalisasi Terbobot (Y)</h2>
+        <div class="table-wrap" style="margin-bottom:0">
+            <table>
+                <thead>
+                    <tr><th>Alternatif</th>
+                        @foreach ($critCodes as $code)<th class="num">{{ $code }}</th>@endforeach
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($alternatives as $alternative)
+                        <tr>
+                            <td><span class="chip">{{ $alternative->code }}</span></td>
+                            @foreach ($critCodes as $code)
+                                <td class="num">{{ $fmt($result['weighted_matrix'][$alternative->code][$code] ?? 0) }}</td>
+                            @endforeach
+                        </tr>
                     @endforeach
-                </tr>
-            @endforeach
-        </tbody>
-    </table>
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-    <h2>Langkah 4 — Solusi Ideal Positif (A+) dan Negatif (A-)</h2>
-    <table>
-        <thead>
-            <tr><th>Solusi Ideal</th>
-                @foreach ($critCodes as $code)<th class="num">{{ $code }}</th>@endforeach
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>A+</strong></td>
-                @foreach ($critCodes as $code)
-                    <td class="num">{{ $fmt($result['ideal_positive'][$code] ?? 0) }}</td>
-                @endforeach
-            </tr>
-            <tr>
-                <td><strong>A-</strong></td>
-                @foreach ($critCodes as $code)
-                    <td class="num">{{ $fmt($result['ideal_negative'][$code] ?? 0) }}</td>
-                @endforeach
-            </tr>
-        </tbody>
-    </table>
+    <div class="card">
+        <h2>Langkah 4 — Solusi Ideal Positif (A+) dan Negatif (A-)</h2>
+        <div class="table-wrap" style="margin-bottom:0">
+            <table>
+                <thead>
+                    <tr><th>Solusi Ideal</th>
+                        @foreach ($critCodes as $code)<th class="num">{{ $code }}</th>@endforeach
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-benefit">A+ Positif</span></td>
+                        @foreach ($critCodes as $code)
+                            <td class="num">{{ $fmt($result['ideal_positive'][$code] ?? 0) }}</td>
+                        @endforeach
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-cost">A- Negatif</span></td>
+                        @foreach ($critCodes as $code)
+                            <td class="num">{{ $fmt($result['ideal_negative'][$code] ?? 0) }}</td>
+                        @endforeach
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-    <h2>Langkah 5 — Jarak Solusi Ideal, Nilai Preferensi, dan Peringkat</h2>
-    <table>
-        <thead>
-            <tr><th class="num">Peringkat</th><th>Alternatif</th>
-                <th class="num">D+</th><th class="num">D-</th><th class="num">Nilai Preferensi (V)</th></tr>
-        </thead>
-        <tbody>
-            @foreach ($result['ranking'] as $row)
-                <tr>
-                    <td class="num">{{ $row['rank'] }}</td>
-                    <td><strong>{{ $row['code'] }}</strong> — {{ $altByCode[$row['code']]->name ?? $row['name'] }}</td>
-                    <td class="num">{{ $fmt($result['distances'][$row['code']]['d_plus']) }}</td>
-                    <td class="num">{{ $fmt($result['distances'][$row['code']]['d_minus']) }}</td>
-                    <td class="num"><strong>{{ $fmt($row['value']) }}</strong></td>
-                </tr>
-            @endforeach
-        </tbody>
-    </table>
+    <div class="card">
+        <h2>Langkah 5 — Jarak Solusi Ideal, Nilai Preferensi, dan Peringkat</h2>
+        <div class="table-wrap" style="margin-bottom:0">
+            <table>
+                <thead>
+                    <tr><th>Peringkat</th><th>Alternatif</th>
+                        <th class="num">D+</th><th class="num">D-</th>
+                        <th style="min-width:170px">Nilai Preferensi (V)</th></tr>
+                </thead>
+                <tbody>
+                    @foreach ($result['ranking'] as $row)
+                        <tr class="{{ $row['rank'] === 1 ? 'row-top' : '' }}">
+                            <td><span class="rank rank-{{ $row['rank'] <= 3 ? $row['rank'] : 'x' }}">{{ $row['rank'] }}</span></td>
+                            <td><span class="chip">{{ $row['code'] }}</span> <strong>{{ $altByCode[$row['code']]->name ?? $row['name'] }}</strong></td>
+                            <td class="num">{{ $fmt($result['distances'][$row['code']]['d_plus']) }}</td>
+                            <td class="num">{{ $fmt($result['distances'][$row['code']]['d_minus']) }}</td>
+                            <td>
+                                <div style="display:flex; align-items:center; gap:.6rem">
+                                    <strong style="font-variant-numeric:tabular-nums">{{ $fmt($row['value']) }}</strong>
+                                    <div class="vbar" style="flex:1"><span style="width:{{ round(((float) $row['value']) * 100, 2) }}%"></span></div>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
 
     @php $top = $result['ranking'][0] ?? null; @endphp
     @if ($top)
-        <div class="card">
-            <h2 style="margin-top:0">Kesimpulan</h2>
-            <p>
+        <div class="card conclusion">
+            <h2>Kesimpulan</h2>
+            <p style="margin-bottom:0">
                 Prioritas perbaikan pertama adalah
                 <strong>{{ $top['code'] }} — {{ $altByCode[$top['code']]->name ?? $top['name'] }}</strong>
                 dengan nilai preferensi tertinggi sebesar <strong>{{ $fmt($top['value']) }}</strong>.

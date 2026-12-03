@@ -5,67 +5,215 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Beranda') — SPK SIAT TOPSIS</title>
     <style>
-        :root { color-scheme: light; --bg:#f6f7f9; --surface:#ffffff; --text:#1c2733; --muted:#5b6b7c; --border:#d8dee6; --accent:#0f766e; --accent-fg:#ffffff; --danger:#b91c1c; --warn-bg:#fef3c7; }
+        :root {
+            color-scheme: light;
+            --bg:#eef1f5; --surface:#ffffff; --surface-2:#f6f8fa;
+            --text:#17222e; --muted:#5b6b7c; --border:#d9dfe7;
+            --accent:#0f766e; --accent-strong:#0b5a54; --accent-soft:#e0f2f0; --on-accent:#ffffff;
+            --danger:#b91c1c; --danger-soft:#fdecec;
+            --benefit-bg:#e0f2f0; --benefit-fg:#0b5a54;
+            --cost-bg:#fdf0e2; --cost-fg:#8a5410;
+            --gold:#b8860b; --gold-bg:#fbf3d5;
+            --success-bg:#e5f4ea; --success-fg:#14532d;
+            --warn-bg:#fef3c7; --warn-fg:#7c5410;
+            --shadow:0 1px 3px rgba(16,24,40,.08);
+        }
         @media (prefers-color-scheme: dark) {
-            :root { color-scheme: dark; --bg:#0f151c; --surface:#18222d; --text:#eaf0f6; --muted:#9db0c3; --border:#33465c; --accent:#2dd4bf; --accent-fg:#07332e; --danger:#fca5a5; --warn-bg:#3a2f10; }
+            :root {
+                color-scheme: dark;
+                --bg:#0d1319; --surface:#16202b; --surface-2:#1b2836;
+                --text:#e9eff6; --muted:#9db0c3; --border:#2e4055;
+                --accent:#2dd4bf; --accent-strong:#5eead4; --accent-soft:#0d2f2c; --on-accent:#062a26;
+                --danger:#fca5a5; --danger-soft:#3d1d1d;
+                --benefit-bg:#0d2f2c; --benefit-fg:#5eead4;
+                --cost-bg:#3a2a12; --cost-fg:#fbbf24;
+                --gold:#fbbf24; --gold-bg:#3a2f10;
+                --success-bg:#123524; --success-fg:#86efac;
+                --warn-bg:#3a2f10; --warn-fg:#fcd34d;
+                --shadow:0 1px 3px rgba(0,0,0,.4);
+            }
         }
         * { box-sizing: border-box; }
-        body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
-        header { background:var(--surface); border-bottom:1px solid var(--border); }
-        .wrap { max-width:1100px; margin:0 auto; padding:1rem; }
-        nav a { color:var(--text); text-decoration:none; margin-right:1rem; font-weight:600; }
-        nav a:hover { color:var(--accent); }
-        h1 { font-size:1.4rem; } h2 { font-size:1.15rem; margin-top:2rem; }
-        table { border-collapse:collapse; width:100%; background:var(--surface); margin:.5rem 0 1rem; }
-        th, td { border:1px solid var(--border); padding:.45rem .6rem; text-align:left; }
-        th { background:var(--bg); }
-        input, select, textarea { width:100%; padding:.45rem; border:1px solid var(--border); border-radius:.375rem; background:var(--surface); color:var(--text); }
-        label { display:block; font-weight:600; margin:.8rem 0 .3rem; }
-        .btn { display:inline-block; background:var(--accent); color:var(--accent-fg); border:none; padding:.5rem 1rem; border-radius:.375rem; cursor:pointer; font-weight:700; text-decoration:none; }
+        body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
+        a { color:var(--accent); }
+
+        /* ===== Struktur dashboard: sidebar + konten ===== */
+        .layout { display:flex; min-height:100vh; }
+        .sidebar {
+            width:248px; flex:0 0 248px; background:var(--surface);
+            border-right:1px solid var(--border); padding:1.1rem .9rem;
+            position:sticky; top:0; height:100vh; display:flex; flex-direction:column; gap:1rem;
+        }
+        .brand { display:flex; gap:.65rem; align-items:center; padding:.2rem .4rem .9rem; border-bottom:1px solid var(--border); }
+        .brand-mark {
+            width:40px; height:40px; flex:0 0 40px; border-radius:.65rem;
+            background:var(--accent); color:var(--on-accent);
+            display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.8rem; letter-spacing:.02em;
+        }
+        .brand-name { font-weight:800; line-height:1.25; font-size:.95rem; }
+        .brand-sub { color:var(--muted); font-size:.75rem; }
+        .nav { display:flex; flex-direction:column; gap:.25rem; }
+        .nav-label { font-size:.7rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); padding:.4rem .55rem .2rem; }
+        .nav a {
+            display:flex; align-items:center; gap:.6rem; padding:.55rem .6rem; border-radius:.55rem;
+            color:var(--text); text-decoration:none; font-weight:600; font-size:.92rem;
+        }
+        .nav a svg { width:18px; height:18px; flex:0 0 18px; }
+        .nav a:hover { background:var(--surface-2); }
+        .nav a.active { background:var(--accent-soft); color:var(--accent-strong); }
+        .sidebar-foot { margin-top:auto; color:var(--muted); font-size:.75rem; line-height:1.5; padding:.6rem .4rem 0; border-top:1px solid var(--border); }
+        .main { flex:1; min-width:0; padding:1.6rem 1.8rem 2.5rem; }
+        .content { max-width:1060px; margin:0 auto; }
+
+        /* ===== Kepala halaman ===== */
+        .page-head { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:1.2rem; }
+        .page-head h1 { margin:0; font-size:1.45rem; }
+        .page-head .sub { color:var(--muted); margin:.3rem 0 0; max-width:60ch; }
+        .page-head .actions { flex:0 0 auto; padding-top:.15rem; }
+
+        /* ===== Kartu & statistik ===== */
+        .card { background:var(--surface); border:1px solid var(--border); border-radius:.8rem; padding:1.1rem 1.2rem; margin:0 0 1.1rem; box-shadow:var(--shadow); }
+        .card h2 { margin-top:0; font-size:1.05rem; }
+        .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:1rem; margin-bottom:1.1rem; }
+        .stat { background:var(--surface); border:1px solid var(--border); border-radius:.8rem; padding:1rem 1.1rem; box-shadow:var(--shadow); }
+        .stat .label { color:var(--muted); font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+        .stat .value { font-size:1.9rem; font-weight:800; margin:.25rem 0 .1rem; font-variant-numeric:tabular-nums; }
+        .stat .hint { color:var(--muted); font-size:.82rem; }
+        .steps { counter-reset:step; list-style:none; margin:0; padding:0; display:grid; gap:.7rem; }
+        .steps li { display:flex; gap:.8rem; align-items:flex-start; }
+        .steps li::before {
+            counter-increment:step; content:counter(step);
+            width:26px; height:26px; flex:0 0 26px; border-radius:50%;
+            background:var(--accent-soft); color:var(--accent-strong);
+            display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.85rem;
+        }
+
+        /* ===== Tabel ===== */
+        .table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:.8rem; background:var(--surface); box-shadow:var(--shadow); margin:.5rem 0 1.1rem; }
+        table { border-collapse:collapse; width:100%; background:var(--surface); }
+        th, td { padding:.55rem .7rem; text-align:left; border-bottom:1px solid var(--border); vertical-align:top; }
+        thead th { background:var(--surface-2); font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); border-bottom:2px solid var(--border); }
+        tbody tr:nth-child(even) { background:var(--surface-2); }
+        tbody tr:hover { background:var(--accent-soft); }
+        tfoot th { background:var(--surface-2); border-bottom:none; }
+        td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+        .row-top { background:var(--gold-bg) !important; font-weight:600; }
+
+        /* ===== Lencana & chip ===== */
+        .badge { display:inline-block; padding:.14rem .55rem; border-radius:999px; font-size:.76rem; font-weight:700; white-space:nowrap; }
+        .badge-benefit { background:var(--benefit-bg); color:var(--benefit-fg); }
+        .badge-cost { background:var(--cost-bg); color:var(--cost-fg); }
+        .badge-ok { background:var(--success-bg); color:var(--success-fg); }
+        .badge-warn { background:var(--warn-bg); color:var(--warn-fg); }
+        .chip { display:inline-block; padding:.14rem .5rem; border-radius:.45rem; background:var(--surface-2); border:1px solid var(--border); font-weight:700; font-size:.85rem; font-variant-numeric:tabular-nums; }
+        .rank { display:inline-flex; width:28px; height:28px; border-radius:50%; align-items:center; justify-content:center; font-weight:800; background:var(--surface-2); border:1px solid var(--border); font-variant-numeric:tabular-nums; }
+        .rank-1 { background:var(--gold); border-color:var(--gold); color:#fff; }
+        .rank-2 { background:#9aa7b4; border-color:#9aa7b4; color:#fff; }
+        .rank-3 { background:#b07d4f; border-color:#b07d4f; color:#fff; }
+        .vbar { height:8px; border-radius:99px; background:var(--surface-2); border:1px solid var(--border); overflow:hidden; min-width:90px; }
+        .vbar > span { display:block; height:100%; background:var(--accent); }
+
+        /* ===== Tombol & formulir ===== */
+        .btn { display:inline-block; background:var(--accent); color:var(--on-accent); border:1px solid var(--accent); padding:.55rem 1.05rem; border-radius:.55rem; cursor:pointer; font-weight:700; font-size:.92rem; text-decoration:none; }
+        .btn:hover { filter:brightness(1.07); }
+        .btn-ghost { background:transparent; color:var(--text); border:1px solid var(--border); }
+        .btn-ghost:hover { background:var(--surface-2); filter:none; }
         .btn-danger { background:transparent; color:var(--danger); border:1px solid var(--danger); }
-        .alert { padding:.7rem 1rem; border-radius:.375rem; margin:1rem 0; border:1px solid var(--border); }
-        .alert-success { background:var(--warn-bg); }
-        .alert-error { border-color:var(--danger); color:var(--danger); }
-        .muted { color:var(--muted); } .card { background:var(--surface); border:1px solid var(--border); border-radius:.5rem; padding:1rem; margin:1rem 0; }
-        .errors { color:var(--danger); }
-        td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+        .btn-danger:hover { background:var(--danger-soft); filter:none; }
+        .btn-sm { padding:.32rem .7rem; font-size:.85rem; border-radius:.45rem; }
+        .actions-cell { white-space:nowrap; }
+        .actions-cell .btn, .actions-cell a { margin-right:.35rem; }
+        form.narrow { max-width:640px; }
+        label { display:block; font-weight:600; margin:.9rem 0 .3rem; }
+        input, select, textarea {
+            width:100%; padding:.5rem .6rem; border:1px solid var(--border); border-radius:.5rem;
+            background:var(--surface); color:var(--text); font:inherit;
+        }
+        input:focus, select:focus, textarea:focus { outline:2px solid var(--accent); outline-offset:1px; }
+        td input { padding:.35rem .45rem; }
+        .form-actions { display:flex; gap:.7rem; align-items:center; margin-top:1.2rem; }
+
+        /* ===== Pesan ===== */
+        .alert { padding:.75rem 1rem; border-radius:.6rem; margin:0 0 1rem; border:1px solid var(--border); background:var(--surface); }
+        .alert-success { background:var(--success-bg); color:var(--success-fg); border-color:transparent; }
+        .alert-error { background:var(--danger-soft); color:var(--danger); border-color:transparent; }
+        .errors { margin:.4rem 0 0; }
+        .muted { color:var(--muted); }
+        .conclusion { border-left:4px solid var(--accent); }
+        footer.foot { color:var(--muted); font-size:.8rem; margin-top:1.5rem; }
+
+        /* ===== Layar sempit: sidebar menjadi bilah atas ===== */
+        @media (max-width: 860px) {
+            .layout { flex-direction:column; }
+            .sidebar { width:100%; flex:none; height:auto; position:static; border-right:none; border-bottom:1px solid var(--border); }
+            .nav { flex-direction:row; flex-wrap:wrap; }
+            .nav-label, .sidebar-foot { display:none; }
+            .main { padding:1.1rem 1rem 2rem; }
+        }
     </style>
 </head>
 <body>
-<header>
-    <div class="wrap">
-        <strong>SPK Prioritas Perbaikan Fitur SIAT — TOPSIS</strong>
-        <nav style="margin-top:.5rem">
-            <a href="{{ route('home') }}">Beranda</a>
-            <a href="{{ route('criteria.index') }}">Kriteria</a>
-            <a href="{{ route('alternatives.index') }}">Alternatif</a>
-            <a href="{{ route('scores.index') }}">Matriks Keputusan</a>
-            <a href="{{ route('topsis.index') }}">Hasil TOPSIS</a>
-        </nav>
-    </div>
-</header>
-<main class="wrap">
-    @if (session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-    @if (session('error'))
-        <div class="alert alert-error">{{ session('error') }}</div>
-    @endif
-    @if ($errors->any())
-        <div class="alert alert-error">
-            <strong>Periksa kembali isian Anda:</strong>
-            <ul class="errors">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">SPK</div>
+            <div>
+                <div class="brand-name">Prioritas Perbaikan Fitur SIAT</div>
+                <div class="brand-sub">Sistem Pendukung Keputusan · TOPSIS</div>
+            </div>
         </div>
-    @endif
+        <nav class="nav">
+            <div class="nav-label">Menu Utama</div>
+            <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+                Beranda
+            </a>
+            <a href="{{ route('criteria.index') }}" class="{{ request()->routeIs('criteria.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1" fill="currentColor"/><circle cx="3.5" cy="12" r="1" fill="currentColor"/><circle cx="3.5" cy="18" r="1" fill="currentColor"/></svg>
+                Kriteria
+            </a>
+            <a href="{{ route('alternatives.index') }}" class="{{ request()->routeIs('alternatives.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                Alternatif
+            </a>
+            <a href="{{ route('scores.index') }}" class="{{ request()->routeIs('scores.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+                Matriks Keputusan
+            </a>
+            <a href="{{ route('topsis.index') }}" class="{{ request()->routeIs('topsis.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+                Hasil TOPSIS
+            </a>
+        </nav>
+        <div class="sidebar-foot">
+            Perhitungan TOPSIS dijalankan oleh Python dan ditampilkan oleh Laravel.
+        </div>
+    </aside>
 
-    @yield('content')
-</main>
-<footer class="wrap muted">
-    <small>Sistem Pendukung Keputusan — Metode TOPSIS dihitung oleh Python, ditampilkan oleh Laravel.</small>
-</footer>
+    <main class="main">
+        <div class="content">
+            @if (session('success'))
+                <div class="alert alert-success">{{ session('success') }}</div>
+            @endif
+            @if (session('error'))
+                <div class="alert alert-error">{{ session('error') }}</div>
+            @endif
+            @if ($errors->any())
+                <div class="alert alert-error">
+                    <strong>Periksa kembali isian Anda:</strong>
+                    <ul class="errors">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            @yield('content')
+
+            <footer class="foot">SPK Prioritas Perbaikan Fitur SIAT — metode TOPSIS (Technique for Order of Preference by Similarity to Ideal Solution).</footer>
+        </div>
+    </main>
+</div>
 </body>
 </html>
