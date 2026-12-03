@@ -36,7 +36,7 @@ class TopsisService
             );
         }
 
-        $process = new Process([$binary, $scriptPath]);
+        $process = new Process([$binary, $scriptPath], null, $this->pythonEnvironment());
         $process->setInput(json_encode($payload, JSON_THROW_ON_ERROR));
         $process->setTimeout((float) config('topsis.timeout', 30));
 
@@ -72,6 +72,42 @@ class TopsisService
         }
 
         return $decoded;
+    }
+
+    /**
+     * Lingkungan (environment) tambahan untuk proses Python.
+     *
+     * - PYTHONHASHSEED tetap: mencegah kegagalan start Python di Windows
+     *   saat dipanggil dari PHP ("failed to get random numbers to
+     *   initialize Python"), karena Python tidak lagi meminta angka acak
+     *   dari sistem operasi untuk inisialisasi hash.
+     * - SystemRoot/windir di Windows: diteruskan secara eksplisit agar
+     *   Python dapat menemukan pustaka sistem Windows.
+     */
+    private function pythonEnvironment(): array
+    {
+        $env = [];
+
+        $hashSeed = getenv('PYTHONHASHSEED');
+
+        $env['PYTHONHASHSEED'] = $hashSeed !== false && $hashSeed !== ''
+            ? $hashSeed
+            : (string) config('topsis.hash_seed', '0');
+
+        if (PHP_OS_FAMILY === 'Windows') {
+            foreach (['SystemRoot', 'windir'] as $key) {
+                $value = getenv($key) ?: ($_SERVER[$key] ?? null);
+
+                if (is_string($value) && $value !== '') {
+                    $env[$key] = $value;
+                }
+            }
+
+            $env['SystemRoot'] ??= 'C:\\Windows';
+            $env['windir'] ??= $env['SystemRoot'];
+        }
+
+        return $env;
     }
 
     private function resolveScriptPath(string $script): string

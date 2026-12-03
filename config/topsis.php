@@ -24,4 +24,15 @@ return [
 
     'timeout' => (int) env('TOPSIS_TIMEOUT', 30),
 
+    /*
+    | PYTHONHASHSEED yang diberikan ke proses Python. Nilai tetap (bawaan "0")
+    | membuat Python tidak perlu meminta angka acak dari sistem operasi saat
+    | pertama kali dijalankan. Tanpa ini, Python yang dipanggil dari PHP di
+    | Windows dapat gagal start dengan pesan:
+    | "Fatal Python error: _Py_HashRandomization_Init: failed to get random
+    | numbers to initialize Python". Nilai ini tidak memengaruhi hasil
+    | perhitungan TOPSIS.
+    */
+    'hash_seed' => env('TOPSIS_HASH_SEED', '0'),
+
 ];
