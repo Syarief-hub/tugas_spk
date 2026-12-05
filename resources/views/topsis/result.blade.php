@@ -14,10 +14,31 @@
         $fmt = fn ($v) => number_format((float) $v, 4, ',', '.');
         $critCodes = $criteria->pluck('code')->all();
         $altByCode = $alternatives->keyBy('code');
+        $top = $result['ranking'][0] ?? null;
     @endphp
 
+    @if ($top)
+        <div class="stats">
+            <div class="stat">
+                <div class="label">Peringkat 1</div>
+                <div class="value" style="font-size:1.35rem">{{ $altByCode[$top['code']]->name ?? $top['name'] }}</div>
+                <div class="hint">{{ $top['code'] }} &middot; prioritas perbaikan pertama</div>
+            </div>
+            <div class="stat">
+                <div class="label">Nilai Preferensi Tertinggi</div>
+                <div class="value">{{ $fmt($top['value']) }}</div>
+                <div class="hint">Skala 0 sampai 1 &mdash; semakin dekat ke 1, semakin diprioritaskan</div>
+            </div>
+            <div class="stat">
+                <div class="label">Alternatif Dinilai</div>
+                <div class="value">{{ count($result['ranking']) }}</div>
+                <div class="hint">{{ $criteria->count() }} kriteria &middot; total bobot 100</div>
+            </div>
+        </div>
+    @endif
+
     <div class="card">
-        <h2>Langkah 1 — Matriks Keputusan</h2>
+        <div class="step-title"><span class="step-num">1</span><h2>Matriks Keputusan</h2></div>
         <div class="table-wrap" style="margin-bottom:0">
             <table>
                 <thead>
@@ -49,7 +70,7 @@
     </div>
 
     <div class="card">
-        <h2>Langkah 2 — Matriks Ternormalisasi (R)</h2>
+        <div class="step-title"><span class="step-num">2</span><h2>Matriks Ternormalisasi (R)</h2></div>
         <div class="table-wrap" style="margin-bottom:0">
             <table>
                 <thead>
@@ -72,7 +93,7 @@
     </div>
 
     <div class="card">
-        <h2>Langkah 3 — Matriks Ternormalisasi Terbobot (Y)</h2>
+        <div class="step-title"><span class="step-num">3</span><h2>Matriks Ternormalisasi Terbobot (Y)</h2></div>
         <div class="table-wrap" style="margin-bottom:0">
             <table>
                 <thead>
@@ -95,7 +116,7 @@
     </div>
 
     <div class="card">
-        <h2>Langkah 4 — Solusi Ideal Positif (A+) dan Negatif (A-)</h2>
+        <div class="step-title"><span class="step-num">4</span><h2>Solusi Ideal Positif (A+) dan Negatif (A-)</h2></div>
         <div class="table-wrap" style="margin-bottom:0">
             <table>
                 <thead>
@@ -122,7 +143,7 @@
     </div>
 
     <div class="card">
-        <h2>Langkah 5 — Jarak Solusi Ideal, Nilai Preferensi, dan Peringkat</h2>
+        <div class="step-title"><span class="step-num">5</span><h2>Jarak Solusi Ideal, Nilai Preferensi, dan Peringkat</h2></div>
         <div class="table-wrap" style="margin-bottom:0">
             <table>
                 <thead>
@@ -150,7 +171,6 @@
         </div>
     </div>
 
-    @php $top = $result['ranking'][0] ?? null; @endphp
     @if ($top)
         <div class="card conclusion">
             <h2>Kesimpulan</h2>

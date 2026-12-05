@@ -14,7 +14,11 @@
     </div>
 
     @if ($criteria->isEmpty())
-        <div class="card"><p class="muted" style="margin:0">Belum ada kriteria. Tambahkan kriteria hasil kuesioner Anda.</p></div>
+        <div class="empty-state">
+            <h2>Belum ada kriteria</h2>
+            <p>Tambahkan kriteria hasil kuesioner Anda untuk memulai penilaian.</p>
+            <button class="btn" type="button" data-modal-open="modal-create-criteria">Tambah Kriteria</button>
+        </div>
     @else
         <div class="table-wrap">
             <table>

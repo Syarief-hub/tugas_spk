@@ -11,8 +11,12 @@
     </div>
 
     @if ($criteria->isEmpty() || $alternatives->isEmpty())
-        <div class="card"><p class="muted" style="margin:0">Isi <a href="{{ route('criteria.index') }}">kriteria</a> dan
-           <a href="{{ route('alternatives.index') }}">alternatif</a> terlebih dahulu.</p></div>
+        <div class="empty-state">
+            <h2>Matriks belum bisa diisi</h2>
+            <p>Isi kriteria dan alternatif terlebih dahulu, baru nilai setiap fitur untuk setiap kriteria.</p>
+            <a class="btn" href="{{ route('criteria.index') }}">Isi Kriteria</a>
+            <a class="btn btn-ghost" href="{{ route('alternatives.index') }}" style="margin-left:.5rem">Isi Alternatif</a>
+        </div>
     @else
         <form method="POST" action="{{ route('scores.store') }}">
             @csrf

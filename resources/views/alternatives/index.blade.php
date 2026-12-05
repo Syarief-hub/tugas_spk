@@ -14,7 +14,11 @@
     </div>
 
     @if ($alternatives->isEmpty())
-        <div class="card"><p class="muted" style="margin:0">Belum ada alternatif. Tambahkan fitur SIAT hasil kuesioner Anda.</p></div>
+        <div class="empty-state">
+            <h2>Belum ada alternatif</h2>
+            <p>Tambahkan fitur SIAT hasil kuesioner Anda untuk dinilai prioritas perbaikannya.</p>
+            <button class="btn" type="button" data-modal-open="modal-create-alternative">Tambah Alternatif</button>
+        </div>
     @else
         <div class="table-wrap">
             <table>
