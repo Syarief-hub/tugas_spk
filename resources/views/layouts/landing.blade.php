@@ -6,7 +6,7 @@
     <title>@yield('title', 'Beranda') — SPK SIAT TOPSIS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             color-scheme: light;
@@ -28,7 +28,7 @@
         .lenis.lenis-smooth { scroll-behavior:auto !important; }
         .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior:contain; }
         .lenis.lenis-stopped { overflow:hidden; }
-        body { margin:0; font-family:'Plus Jakarta Sans', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+        body { margin:0; font-family:'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
         h1, h2, h3 { letter-spacing:-0.02em; }
         a { color:var(--accent); }
         .wrap { max-width:1100px; margin:0 auto; padding:0 1.2rem; }
