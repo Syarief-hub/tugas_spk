@@ -19,22 +19,6 @@
             --shadow:0 1px 3px rgba(16,24,40,.08);
             --shadow-lg:0 10px 30px rgba(16,24,40,.12);
         }
-        @media (prefers-color-scheme: dark) {
-            :root {
-                color-scheme: dark;
-                --bg:#0d1319; --bg-soft:#101a22; --surface:#16202b; --surface-2:#1b2836;
-                --text:#e9eff6; --muted:#9db0c3; --border:#2e4055;
-                --accent:#60a5fa; --accent-strong:#93c5fd; --accent-soft:#172554; --on-accent:#0b1e3f;
-                --danger:#fca5a5;
-                --benefit-bg:#123524; --benefit-fg:#86efac;
-                --cost-bg:#3a2a12; --cost-fg:#fbbf24;
-                --gold:#fbbf24; --gold-bg:#3a2f10;
-                --success-bg:#123524; --success-fg:#86efac;
-                --warn-bg:#3a2f10; --warn-fg:#fcd34d;
-                --shadow:0 1px 3px rgba(0,0,0,.4);
-                --shadow-lg:0 10px 30px rgba(0,0,0,.5);
-            }
-        }
         * { box-sizing: border-box; }
         /* Lenis: jangan pakai scroll-behavior smooth di html, karena berbenturan dengan Lenis. */
         html.lenis, html.lenis body { height:auto; }
