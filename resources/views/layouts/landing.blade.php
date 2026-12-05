@@ -36,7 +36,11 @@
             }
         }
         * { box-sizing: border-box; }
-        html { scroll-behavior:smooth; }
+        /* Lenis: jangan pakai scroll-behavior smooth di html, karena berbenturan dengan Lenis. */
+        html.lenis, html.lenis body { height:auto; }
+        .lenis.lenis-smooth { scroll-behavior:auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior:contain; }
+        .lenis.lenis-stopped { overflow:hidden; }
         body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
         a { color:var(--accent); }
         .wrap { max-width:1100px; margin:0 auto; padding:0 1.2rem; }
@@ -160,5 +164,70 @@
         <span>Tugas Besar Sistem Pendukung Keputusan</span>
     </div>
 </footer>
+
+{{-- Animasi beranda: GSAP 3.15 + ScrollTrigger + Lenis 1.1.18 lewat CDN.
+     Semua animasi bersifat progresif: bila CDN gagal dimuat atau pengguna
+     memakai prefers-reduced-motion, halaman tetap tampil utuh tanpa animasi. --}}
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hasGsap = typeof window.gsap !== 'undefined';
+    var hasTrigger = hasGsap && typeof window.ScrollTrigger !== 'undefined';
+    var lenis = null;
+
+    // Lenis: guliran halus, disambung ke ticker GSAP bila GSAP tersedia.
+    if (!reduced && typeof window.Lenis !== 'undefined') {
+        lenis = new Lenis({ duration: 1.1 });
+        if (hasTrigger) {
+            lenis.on('scroll', ScrollTrigger.update);
+            gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+            gsap.ticker.lagSmoothing(0);
+        } else {
+            var raf = function (time) { lenis.raf(time); requestAnimationFrame(raf); };
+            requestAnimationFrame(raf);
+        }
+        // Tautan jangkar navbar memakai Lenis (offset untuk navbar yang menempel).
+        document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+                var id = a.getAttribute('href');
+                if (id.length > 1) {
+                    var target = document.querySelector(id);
+                    if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -70 }); }
+                }
+            });
+        });
+    }
+
+    if (reduced || !hasTrigger) { return; }
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero: judul, pengantar, tombol, dan statistik muncul berurutan.
+    gsap.from('.anim-hero', {
+        y: 28, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12
+    });
+
+    // Bagian di bawah hero: kartu, tabel, dan CTA muncul saat di-scroll.
+    gsap.utils.toArray('section.block .card, section.block .table-wrap, section.block .cta, section.block h2, section.block .intro').forEach(function (el) {
+        gsap.from(el, {
+            y: 30, opacity: 0, duration: 0.7, ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+        });
+    });
+
+    // Angka statistik hero menghitung naik dari 0.
+    document.querySelectorAll('.count[data-count]').forEach(function (el) {
+        var target = parseFloat(el.getAttribute('data-count')) || 0;
+        var state = { v: 0 };
+        gsap.to(state, {
+            v: target, duration: 1.2, ease: 'power2.out',
+            scrollTrigger: { trigger: el, start: 'top 95%', once: true },
+            onUpdate: function () { el.textContent = Math.round(state.v); }
+        });
+    });
+});
+</script>
 </body>
 </html>

@@ -12,21 +12,21 @@
     {{-- ===== Hero ===== --}}
     <section class="hero">
         <div class="wrap">
-            <h1>Tentukan Prioritas Perbaikan Fitur SIAT dengan Tepat</h1>
-            <p class="lead">
+            <h1 class="anim-hero">Tentukan Prioritas Perbaikan Fitur SIAT dengan Tepat</h1>
+            <p class="lead anim-hero">
                 Sistem Pendukung Keputusan ini membantu menentukan urutan perbaikan fitur Sistem
                 Informasi Akademik Terpadu (SIAT) secara objektif — berdasarkan kriteria, bobot,
                 dan nilai dari kuesioner — menggunakan metode TOPSIS.
             </p>
-            <div class="hero-cta">
+            <div class="hero-cta anim-hero">
                 <a class="btn btn-lg" href="{{ route('topsis.index') }}">Lihat Hasil TOPSIS</a>
                 <a class="btn btn-ghost btn-lg" href="{{ route('criteria.index') }}">Mulai Isi Data</a>
             </div>
-            <div class="hero-stats">
-                <div><div class="num">{{ $criteriaCount }}</div><div class="lbl">Kriteria penilaian</div></div>
-                <div><div class="num">{{ $alternativesCount }}</div><div class="lbl">Fitur SIAT dinilai</div></div>
-                <div><div class="num">{{ $scoresCount }} / {{ $expectedScores }}</div><div class="lbl">Nilai terisi ({{ $completePct }}%)</div></div>
-                <div><div class="num">{{ $fmtNum($totalWeight) }} / 100</div><div class="lbl">Total bobot</div></div>
+            <div class="hero-stats anim-hero">
+                <div><div class="num"><span class="count" data-count="{{ $criteriaCount }}">{{ $criteriaCount }}</span></div><div class="lbl">Kriteria penilaian</div></div>
+                <div><div class="num"><span class="count" data-count="{{ $alternativesCount }}">{{ $alternativesCount }}</span></div><div class="lbl">Fitur SIAT dinilai</div></div>
+                <div><div class="num"><span class="count" data-count="{{ $scoresCount }}">{{ $scoresCount }}</span> / {{ $expectedScores }}</div><div class="lbl">Nilai terisi ({{ $completePct }}%)</div></div>
+                <div><div class="num"><span class="count" data-count="{{ (int) round($totalWeight) }}">{{ $fmtNum($totalWeight) }}</span> / 100</div><div class="lbl">Total bobot</div></div>
             </div>
         </div>
     </section>
