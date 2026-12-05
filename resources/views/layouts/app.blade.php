@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Beranda') — SPK SIAT TOPSIS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             color-scheme: light;
@@ -19,7 +22,8 @@
             --shadow:0 1px 3px rgba(16,24,40,.08);
         }
         * { box-sizing: border-box; }
-        body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
+        body { margin:0; font-family:'Plus Jakarta Sans', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+        h1, h2, h3 { letter-spacing:-0.02em; }
         a { color:var(--accent); }
 
         /* ===== Struktur dashboard: sidebar + konten ===== */
@@ -52,13 +56,13 @@
 
         /* ===== Kepala halaman ===== */
         .page-head { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:1.2rem; }
-        .page-head h1 { margin:0; font-size:1.45rem; }
+        .page-head h1 { margin:0; font-size:1.7rem; font-weight:800; line-height:1.25; }
         .page-head .sub { color:var(--muted); margin:.3rem 0 0; max-width:60ch; }
         .page-head .actions { flex:0 0 auto; padding-top:.15rem; }
 
         /* ===== Kartu & statistik ===== */
         .card { background:var(--surface); border:1px solid var(--border); border-radius:.8rem; padding:1.1rem 1.2rem; margin:0 0 1.1rem; box-shadow:var(--shadow); }
-        .card h2 { margin-top:0; font-size:1.05rem; }
+        .card h2 { margin-top:0; font-size:1.1rem; font-weight:700; }
         .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:1rem; margin-bottom:1.1rem; }
         .stat { background:var(--surface); border:1px solid var(--border); border-radius:.8rem; padding:1rem 1.1rem; box-shadow:var(--shadow); }
         .stat .label { color:var(--muted); font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
@@ -131,7 +135,7 @@
         dialog.modal { border:none; border-radius:1rem; padding:0; width:min(540px, calc(100vw - 2rem)); background:var(--surface); color:var(--text); box-shadow:0 20px 60px rgba(16,24,40,.28); }
         dialog.modal::backdrop { background:rgba(15,23,42,.55); backdrop-filter:blur(2px); }
         .modal-head { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.05rem 1.3rem .9rem; border-bottom:1px solid var(--border); }
-        .modal-head h2 { margin:0; font-size:1.15rem; }
+        .modal-head h2 { margin:0; font-size:1.2rem; font-weight:800; }
         .modal-close { flex:0 0 auto; width:32px; height:32px; border-radius:.5rem; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-size:1.1rem; line-height:1; cursor:pointer; }
         .modal-close:hover { background:var(--border); }
         .modal-body { padding:1rem 1.3rem 1.3rem; }

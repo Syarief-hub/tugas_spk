@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Beranda') — SPK SIAT TOPSIS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             color-scheme: light;
@@ -25,7 +28,8 @@
         .lenis.lenis-smooth { scroll-behavior:auto !important; }
         .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior:contain; }
         .lenis.lenis-stopped { overflow:hidden; }
-        body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+        body { margin:0; font-family:'Plus Jakarta Sans', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+        h1, h2, h3 { letter-spacing:-0.02em; }
         a { color:var(--accent); }
         .wrap { max-width:1100px; margin:0 auto; padding:0 1.2rem; }
 
@@ -72,8 +76,8 @@
 
         /* ===== Hero ===== */
         .hero { background:linear-gradient(180deg, var(--accent-soft), var(--bg)); padding:4rem 0 3rem; }
-        .hero h1 { font-size:2.3rem; line-height:1.2; margin:0 0 .9rem; max-width:20ch; }
-        .hero p.lead { font-size:1.12rem; color:var(--muted); max-width:62ch; margin:0 0 1.6rem; }
+        .hero h1 { font-size:2.9rem; line-height:1.12; font-weight:800; letter-spacing:-0.025em; margin:0 0 .9rem; max-width:20ch; }
+        .hero p.lead { font-size:1.2rem; color:var(--muted); max-width:62ch; margin:0 0 1.6rem; }
         .hero-cta { display:flex; gap:.8rem; flex-wrap:wrap; margin-bottom:2.2rem; }
         .hero-stats { display:flex; gap:2.2rem; flex-wrap:wrap; }
         .hero-stats .num { font-size:1.6rem; font-weight:800; font-variant-numeric:tabular-nums; }
@@ -83,12 +87,12 @@
         section.block { padding:3.2rem 0; }
         section.block.alt { background:var(--bg-soft); }
         .eyebrow { color:var(--accent-strong); font-weight:800; font-size:.8rem; text-transform:uppercase; letter-spacing:.08em; margin:0 0 .4rem; }
-        section.block h2 { font-size:1.6rem; margin:0 0 .6rem; }
+        section.block h2 { font-size:1.9rem; font-weight:800; line-height:1.25; margin:0 0 .6rem; }
         section.block .intro { color:var(--muted); max-width:70ch; margin:0 0 1.8rem; }
         .grid-3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1.1rem; }
         .grid-2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.1rem; }
         .card { background:var(--surface); border:1px solid var(--border); border-radius:.8rem; padding:1.2rem 1.3rem; box-shadow:var(--shadow); }
-        .card h3 { margin:0 0 .4rem; font-size:1.05rem; }
+        .card h3 { margin:0 0 .4rem; font-size:1.1rem; font-weight:700; }
         .card p { margin:0; color:var(--muted); }
         .step-num {
             width:34px; height:34px; border-radius:50%; background:var(--accent-soft); color:var(--accent-strong);
@@ -159,7 +163,7 @@
         .quote-card cite { color:var(--muted); font-style:normal; font-size:.9rem; }
 
         @media (max-width: 760px) {
-            .hero h1 { font-size:1.8rem; }
+            .hero h1 { font-size:2rem; }
             .nav-links a:not(.btn) { display:none; }
             section.block { padding:2.2rem 0; }
             .grid-bento { grid-template-columns:1fr; }
