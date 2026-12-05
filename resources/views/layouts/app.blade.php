@@ -127,6 +127,17 @@
         .conclusion { border-left:4px solid var(--accent); }
         footer.foot { color:var(--muted); font-size:.8rem; margin-top:1.5rem; }
 
+        /* ===== Modal (tambah & ubah kriteria/alternatif) ===== */
+        dialog.modal { border:none; border-radius:1rem; padding:0; width:min(540px, calc(100vw - 2rem)); background:var(--surface); color:var(--text); box-shadow:0 20px 60px rgba(16,24,40,.28); }
+        dialog.modal::backdrop { background:rgba(15,23,42,.55); backdrop-filter:blur(2px); }
+        .modal-head { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.05rem 1.3rem .9rem; border-bottom:1px solid var(--border); }
+        .modal-head h2 { margin:0; font-size:1.15rem; }
+        .modal-close { flex:0 0 auto; width:32px; height:32px; border-radius:.5rem; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-size:1.1rem; line-height:1; cursor:pointer; }
+        .modal-close:hover { background:var(--border); }
+        .modal-body { padding:1rem 1.3rem 1.3rem; }
+        .modal-errors { background:var(--danger-soft); color:var(--danger); border-radius:.6rem; padding:.7rem .9rem; margin-bottom:.6rem; font-size:.9rem; }
+        .modal-errors ul { margin:.35rem 0 0; padding-left:1.1rem; }
+
         /* ===== Layar sempit: sidebar menjadi bilah atas ===== */
         @media (max-width: 860px) {
             .layout { flex-direction:column; }
@@ -200,5 +211,31 @@
         </div>
     </main>
 </div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Buka modal dari tombol [data-modal-open="id-dialog"].
+    document.querySelectorAll('[data-modal-open]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var dlg = document.getElementById(btn.getAttribute('data-modal-open'));
+            if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+        });
+    });
+    // Tutup modal dari tombol [data-modal-close] dan dari klik di luar kotak modal.
+    document.querySelectorAll('[data-modal-close]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var dlg = btn.closest('dialog');
+            if (dlg) dlg.close();
+        });
+    });
+    document.querySelectorAll('dialog.modal').forEach(function (dlg) {
+        dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    });
+    // Setelah validasi gagal, controller meminta modal terkait dibuka kembali.
+    @if (session('modal'))
+        var auto = document.getElementById('{{ session('modal') }}');
+        if (auto && typeof auto.showModal === 'function') auto.showModal();
+    @endif
+});
+</script>
 </body>
 </html>

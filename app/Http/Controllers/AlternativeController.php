@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Alternative;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -17,27 +18,25 @@ class AlternativeController extends Controller
         ]);
     }
 
-    public function create(): View
-    {
-        return view('alternatives.create', ['alternative' => new Alternative]);
-    }
-
     public function store(Request $request): RedirectResponse
     {
-        Alternative::create($this->validated($request));
+        $validated = $this->validated($request, null, 'modal-create-alternative');
+        if ($validated instanceof RedirectResponse) {
+            return $validated;
+        }
+        Alternative::create($validated);
 
         return redirect()->route('alternatives.index')
             ->with('success', 'Alternatif berhasil ditambahkan.');
     }
 
-    public function edit(Alternative $alternative): View
-    {
-        return view('alternatives.edit', ['alternative' => $alternative]);
-    }
-
     public function update(Request $request, Alternative $alternative): RedirectResponse
     {
-        $alternative->update($this->validated($request, $alternative));
+        $validated = $this->validated($request, $alternative, 'modal-edit-alternative-'.$alternative->id);
+        if ($validated instanceof RedirectResponse) {
+            return $validated;
+        }
+        $alternative->update($validated);
 
         return redirect()->route('alternatives.index')
             ->with('success', 'Alternatif berhasil diubah.');
@@ -51,9 +50,14 @@ class AlternativeController extends Controller
             ->with('success', 'Alternatif berhasil dihapus.');
     }
 
-    private function validated(Request $request, ?Alternative $alternative = null): array
+    /**
+     * Validasi isian modal. Bila gagal, kembali ke halaman indeks dengan
+     * modal yang sama dibuka kembali (lewat session 'modal') dan isian
+     * sebelumnya dipertahankan, supaya pengguna bisa langsung memperbaiki.
+     */
+    private function validated(Request $request, ?Alternative $alternative, string $modal): array|RedirectResponse
     {
-        return $request->validate([
+        $validator = Validator::make($request->all(), [
             'code' => [
                 'required', 'string', 'max:10',
                 Rule::unique('alternatives', 'code')->ignore($alternative?->id),
@@ -65,5 +69,14 @@ class AlternativeController extends Controller
             'code.unique' => 'Kode alternatif sudah digunakan.',
             'name.required' => 'Nama alternatif wajib diisi.',
         ]);
+
+        if ($validator->fails()) {
+            return redirect()->route('alternatives.index')
+                ->withErrors($validator)
+                ->withInput()
+                ->with('modal', $modal);
+        }
+
+        return $validator->validated();
     }
 }

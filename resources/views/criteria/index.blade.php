@@ -9,7 +9,7 @@
             <p class="sub">Kriteria penilaian hasil kuesioner beserta bobot dan atributnya. Total bobot harus tepat 100 agar perhitungan TOPSIS dapat dijalankan.</p>
         </div>
         <div class="actions">
-            <a class="btn" href="{{ route('criteria.create') }}">Tambah Kriteria</a>
+            <button class="btn" type="button" data-modal-open="modal-create-criteria">Tambah Kriteria</button>
         </div>
     </div>
 
@@ -39,7 +39,7 @@
                             </td>
                             <td>{{ $criterion->description }}</td>
                             <td class="actions-cell">
-                                <a class="btn btn-ghost btn-sm" href="{{ route('criteria.edit', $criterion) }}">Ubah</a>
+                                <button class="btn btn-ghost btn-sm" type="button" data-modal-open="modal-edit-criteria-{{ $criterion->id }}">Ubah</button>
                                 <form method="POST" action="{{ route('criteria.destroy', $criterion) }}"
                                       style="display:inline" onsubmit="return confirm('Hapus kriteria ini?')">
                                     @csrf @method('DELETE')
@@ -65,4 +65,52 @@
             </table>
         </div>
     @endif
+
+    {{-- ===== Modal tambah kriteria ===== --}}
+    <dialog class="modal" id="modal-create-criteria">
+        <div class="modal-head">
+            <h2>Tambah Kriteria</h2>
+            <button type="button" class="modal-close" data-modal-close aria-label="Tutup">&times;</button>
+        </div>
+        <div class="modal-body">
+            @if (session('modal') === 'modal-create-criteria' && $errors->any())
+                <div class="modal-errors"><strong>Periksa isian berikut:</strong>
+                    <ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
+                </div>
+            @endif
+            <form method="POST" action="{{ route('criteria.store') }}">
+                @csrf
+                @include('criteria._form', ['criterion' => new \App\Models\Criterion, 'prefix' => 'c-create-', 'useOld' => session('modal') === 'modal-create-criteria'])
+                <div class="form-actions">
+                    <button class="btn" type="submit">Simpan</button>
+                    <button class="btn btn-ghost" type="button" data-modal-close>Batal</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    {{-- ===== Modal ubah kriteria (satu per baris) ===== --}}
+    @foreach ($criteria as $criterion)
+        <dialog class="modal" id="modal-edit-criteria-{{ $criterion->id }}">
+            <div class="modal-head">
+                <h2>Ubah Kriteria {{ $criterion->code }}</h2>
+                <button type="button" class="modal-close" data-modal-close aria-label="Tutup">&times;</button>
+            </div>
+            <div class="modal-body">
+                @if (session('modal') === 'modal-edit-criteria-'.$criterion->id && $errors->any())
+                    <div class="modal-errors"><strong>Periksa isian berikut:</strong>
+                        <ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
+                    </div>
+                @endif
+                <form method="POST" action="{{ route('criteria.update', $criterion) }}">
+                    @csrf @method('PUT')
+                    @include('criteria._form', ['criterion' => $criterion, 'prefix' => 'c-edit-'.$criterion->id.'-', 'useOld' => session('modal') === 'modal-edit-criteria-'.$criterion->id])
+                    <div class="form-actions">
+                        <button class="btn" type="submit">Simpan Perubahan</button>
+                        <button class="btn btn-ghost" type="button" data-modal-close>Batal</button>
+                    </div>
+                </form>
+            </div>
+        </dialog>
+    @endforeach
 @endsection

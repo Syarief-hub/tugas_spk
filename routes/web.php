@@ -10,10 +10,10 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::resource('criteria', CriterionController::class)
-    ->except(['show']);
+    ->except(['show', 'create', 'edit']);
 
 Route::resource('alternatives', AlternativeController::class)
-    ->except(['show']);
+    ->except(['show', 'create', 'edit']);
 
 Route::get('scores', [ScoreController::class, 'index'])->name('scores.index');
 Route::post('scores', [ScoreController::class, 'store'])->name('scores.store');

@@ -9,7 +9,7 @@
             <p class="sub">Fitur-fitur SIAT yang dinilai dan akan diperingkatkan prioritas perbaikannya.</p>
         </div>
         <div class="actions">
-            <a class="btn" href="{{ route('alternatives.create') }}">Tambah Alternatif</a>
+            <button class="btn" type="button" data-modal-open="modal-create-alternative">Tambah Alternatif</button>
         </div>
     </div>
 
@@ -28,7 +28,7 @@
                             <td><strong>{{ $alternative->name }}</strong></td>
                             <td>{{ $alternative->description }}</td>
                             <td class="actions-cell">
-                                <a class="btn btn-ghost btn-sm" href="{{ route('alternatives.edit', $alternative) }}">Ubah</a>
+                                <button class="btn btn-ghost btn-sm" type="button" data-modal-open="modal-edit-alternative-{{ $alternative->id }}">Ubah</button>
                                 <form method="POST" action="{{ route('alternatives.destroy', $alternative) }}"
                                       style="display:inline" onsubmit="return confirm('Hapus alternatif ini?')">
                                     @csrf @method('DELETE')
@@ -41,4 +41,52 @@
             </table>
         </div>
     @endif
+
+    {{-- ===== Modal tambah alternatif ===== --}}
+    <dialog class="modal" id="modal-create-alternative">
+        <div class="modal-head">
+            <h2>Tambah Alternatif</h2>
+            <button type="button" class="modal-close" data-modal-close aria-label="Tutup">&times;</button>
+        </div>
+        <div class="modal-body">
+            @if (session('modal') === 'modal-create-alternative' && $errors->any())
+                <div class="modal-errors"><strong>Periksa isian berikut:</strong>
+                    <ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
+                </div>
+            @endif
+            <form method="POST" action="{{ route('alternatives.store') }}">
+                @csrf
+                @include('alternatives._form', ['alternative' => new \App\Models\Alternative, 'prefix' => 'a-create-', 'useOld' => session('modal') === 'modal-create-alternative'])
+                <div class="form-actions">
+                    <button class="btn" type="submit">Simpan</button>
+                    <button class="btn btn-ghost" type="button" data-modal-close>Batal</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    {{-- ===== Modal ubah alternatif (satu per baris) ===== --}}
+    @foreach ($alternatives as $alternative)
+        <dialog class="modal" id="modal-edit-alternative-{{ $alternative->id }}">
+            <div class="modal-head">
+                <h2>Ubah Alternatif {{ $alternative->code }}</h2>
+                <button type="button" class="modal-close" data-modal-close aria-label="Tutup">&times;</button>
+            </div>
+            <div class="modal-body">
+                @if (session('modal') === 'modal-edit-alternative-'.$alternative->id && $errors->any())
+                    <div class="modal-errors"><strong>Periksa isian berikut:</strong>
+                        <ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
+                    </div>
+                @endif
+                <form method="POST" action="{{ route('alternatives.update', $alternative) }}">
+                    @csrf @method('PUT')
+                    @include('alternatives._form', ['alternative' => $alternative, 'prefix' => 'a-edit-'.$alternative->id.'-', 'useOld' => session('modal') === 'modal-edit-alternative-'.$alternative->id])
+                    <div class="form-actions">
+                        <button class="btn" type="submit">Simpan Perubahan</button>
+                        <button class="btn btn-ghost" type="button" data-modal-close>Batal</button>
+                    </div>
+                </form>
+            </div>
+        </dialog>
+    @endforeach
 @endsection
