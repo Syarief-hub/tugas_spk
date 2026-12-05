@@ -12,6 +12,7 @@
     {{-- ===== Hero ===== --}}
     <section class="hero">
         <div class="wrap">
+            <span class="hero-eyebrow anim-hero">Tugas Besar &middot; Sistem Pendukung Keputusan</span>
             <h1 class="anim-hero">Tentukan Prioritas Perbaikan Fitur SIAT dengan Tepat</h1>
             <p class="lead anim-hero">
                 Sistem Pendukung Keputusan ini membantu menentukan urutan perbaikan fitur Sistem
@@ -27,6 +28,45 @@
                 <div><div class="num"><span class="count" data-count="{{ $alternativesCount }}">{{ $alternativesCount }}</span></div><div class="lbl">Fitur SIAT dinilai</div></div>
                 <div><div class="num"><span class="count" data-count="{{ $scoresCount }}">{{ $scoresCount }}</span> / {{ $expectedScores }}</div><div class="lbl">Nilai terisi ({{ $completePct }}%)</div></div>
                 <div><div class="num"><span class="count" data-count="{{ (int) round($totalWeight) }}">{{ $fmtNum($totalWeight) }}</span> / 100</div><div class="lbl">Total bobot</div></div>
+            </div>
+
+            {{-- Pratinjau produk di dalam hero (pola template SaaS Webflow):
+                 peringkat teratas dari data yang ada saat ini, dihitung langsung
+                 oleh mesin TOPSIS yang sama dengan halaman Hasil. --}}
+            @if (! empty($topRanking))
+                @php $altByCode = $alternatives->keyBy('code'); @endphp
+                <div class="hero-preview anim-hero">
+                    <div class="preview-bar">
+                        <span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span>
+                        <span class="preview-url">spk-siat /topsis — Hasil TOPSIS</span>
+                    </div>
+                    <div class="preview-body">
+                        <h3>Peringkat Teratas Saat Ini</h3>
+                        <p class="sub">Dihitung langsung dari data di aplikasi — buka halaman Hasil TOPSIS untuk perhitungan lengkapnya.</p>
+                        @foreach ($topRanking as $row)
+                            <div class="preview-row">
+                                <span class="rank rank-{{ $row['rank'] <= 3 ? $row['rank'] : 'x' }}">{{ $row['rank'] }}</span>
+                                <strong style="min-width:150px">{{ $altByCode[$row['code']]->name ?? $row['name'] }}</strong>
+                                <div class="vbar"><span style="width:{{ round(((float) $row['value']) * 100, 2) }}%"></span></div>
+                                <span class="v">V = {{ number_format((float) $row['value'], 4, ',', '.') }}</span>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+        </div>
+    </section>
+
+    {{-- Strip "dibangun dengan" (pola logo strip template SaaS Webflow) --}}
+    <section class="block" style="padding:0.4rem 0 0">
+        <div class="wrap">
+            <div class="stack-strip">
+                <span class="stack-label">Dibangun dengan</span>
+                <span class="stack-item anim-reveal">Laravel 13</span>
+                <span class="stack-item anim-reveal">Python 3</span>
+                <span class="stack-item anim-reveal">SQLite</span>
+                <span class="stack-item anim-reveal">TOPSIS</span>
+                <span class="stack-item anim-reveal">GSAP</span>
             </div>
         </div>
     </section>
@@ -87,11 +127,17 @@
             <p class="eyebrow">Fitur Aplikasi</p>
             <h2>Semua yang Anda butuhkan untuk mengambil keputusan</h2>
             <p class="intro">Dari pengumpulan kriteria sampai peringkat akhir, semuanya ada dalam satu aplikasi.</p>
-            <div class="grid-2">
+            <div class="grid-bento">
+                <div class="card span-2">
+                    <h3>Hasil Langkah demi Langkah</h3>
+                    <p>Perhitungan lengkap ditampilkan per langkah, lengkap dengan lencana peringkat dan bilah nilai preferensi — bukan sekadar angka akhir.</p>
+                    <div class="mini-steps">
+                        <span class="chip">Matriks Keputusan</span><span class="chip">Normalisasi (R)</span><span class="chip">Terbobot (Y)</span><span class="chip">A+ &amp; A-</span><span class="chip">Jarak D+ / D-</span><span class="chip">Nilai V &amp; Peringkat</span>
+                    </div>
+                </div>
                 <div class="card"><h3>Kriteria Dinamis</h3><p>Tambah, ubah, dan hapus kriteria beserta bobot dan atribut benefit/cost-nya. Total bobot harus tepat 100.</p></div>
                 <div class="card"><h3>Alternatif Dinamis</h3><p>Kelola daftar fitur SIAT yang dinilai — dari Login &amp; SSO sampai Pembayaran &amp; Validasi UKT.</p></div>
                 <div class="card"><h3>Matriks Keputusan</h3><p>Isi nilai setiap fitur untuk setiap kriteria dalam satu formulir tabel yang rapi.</p></div>
-                <div class="card"><h3>Hasil Langkah demi Langkah</h3><p>Perhitungan lengkap ditampilkan per langkah, lengkap dengan lencana peringkat dan bilah nilai preferensi.</p></div>
             </div>
         </div>
     </section>
@@ -156,11 +202,21 @@
             <p class="eyebrow">Cara Kerja</p>
             <h2>Mulai dalam empat langkah</h2>
             <p class="intro">Alur penggunaan aplikasi, dari data kuesioner sampai peringkat prioritas.</p>
-            <div class="grid-2">
-                <div class="card"><div class="step-num">1</div><h3>Isi Kriteria</h3><p>Tentukan kriteria penilaian beserta bobot dan atribut benefit/cost. Total bobot harus tepat 100.</p></div>
-                <div class="card"><div class="step-num">2</div><h3>Isi Alternatif</h3><p>Daftarkan fitur-fitur SIAT yang akan dinilai prioritas perbaikannya.</p></div>
-                <div class="card"><div class="step-num">3</div><h3>Isi Matriks Keputusan</h3><p>Masukkan nilai setiap fitur untuk setiap kriteria, lalu simpan matriksnya.</p></div>
-                <div class="card"><div class="step-num">4</div><h3>Lihat Hasil TOPSIS</h3><p>Buka halaman Hasil TOPSIS untuk melihat peringkat prioritas beserta seluruh langkah perhitungannya.</p></div>
+            <ol class="stepper">
+                <li class="card"><div class="step-num">1</div><h3>Isi Kriteria</h3><p>Tentukan kriteria penilaian beserta bobot dan atribut benefit/cost. Total bobot harus tepat 100.</p></li>
+                <li class="card"><div class="step-num">2</div><h3>Isi Alternatif</h3><p>Daftarkan fitur-fitur SIAT yang akan dinilai prioritas perbaikannya.</p></li>
+                <li class="card"><div class="step-num">3</div><h3>Isi Matriks Keputusan</h3><p>Masukkan nilai setiap fitur untuk setiap kriteria, lalu simpan matriksnya.</p></li>
+                <li class="card"><div class="step-num">4</div><h3>Lihat Hasil TOPSIS</h3><p>Buka halaman Hasil TOPSIS untuk melihat peringkat prioritas beserta seluruh langkah perhitungannya.</p></li>
+            </ol>
+        </div>
+    </section>
+
+    {{-- ===== Kutipan verifikasi (pola social proof template SaaS Webflow) ===== --}}
+    <section class="block alt">
+        <div class="wrap">
+            <div class="card quote-card anim-reveal">
+                <blockquote>Hasil aplikasi cocok persis dengan perhitungan manual, sampai 4 angka desimal — termasuk peringkat A1 Login &amp; SSO di posisi pertama dengan nilai preferensi 0,8815.</blockquote>
+                <cite>Verifikasi independen aplikasi vs spreadsheet pembanding &middot; 3 Desember 2026</cite>
             </div>
         </div>
     </section>

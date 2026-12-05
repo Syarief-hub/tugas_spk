@@ -71,6 +71,10 @@
         .badge-ok { background:var(--success-bg); color:var(--success-fg); }
         .badge-warn { background:var(--warn-bg); color:var(--warn-fg); }
         .chip { display:inline-block; padding:.14rem .5rem; border-radius:.45rem; background:var(--surface-2); border:1px solid var(--border); font-weight:700; font-size:.85rem; }
+        .rank { display:inline-flex; width:28px; height:28px; flex:0 0 28px; border-radius:50%; align-items:center; justify-content:center; font-weight:800; background:var(--surface-2); border:1px solid var(--border); font-variant-numeric:tabular-nums; }
+        .rank-1 { background:var(--gold); border-color:var(--gold); color:#fff; }
+        .rank-2 { background:#9aa7b4; border-color:#9aa7b4; color:#fff; }
+        .rank-3 { background:#b07d4f; border-color:#b07d4f; color:#fff; }
         .muted { color:var(--muted); }
 
         /* ===== Hero ===== */
@@ -119,10 +123,56 @@
         .alert-success { background:var(--success-bg); color:var(--success-fg); border-color:transparent; }
         .alert-error { background:var(--danger-soft, #fdecec); color:var(--danger); border-color:transparent; }
 
+        /* ===== Pola Webflow: hero dengan pratinjau produk ===== */
+        .hero-eyebrow { display:inline-block; padding:.3rem .8rem; border-radius:999px; background:var(--surface); border:1px solid var(--border); color:var(--accent-strong); font-weight:700; font-size:.8rem; margin-bottom:1rem; box-shadow:var(--shadow); }
+        .hero-preview { margin-top:2.6rem; background:var(--surface); border:1px solid var(--border); border-radius:1rem; box-shadow:var(--shadow-lg); overflow:hidden; text-align:left; }
+        .preview-bar { display:flex; align-items:center; gap:.6rem; background:var(--surface-2); border-bottom:1px solid var(--border); padding:.6rem .9rem; }
+        .preview-dot { width:11px; height:11px; border-radius:50%; background:var(--border); }
+        .preview-dot:first-child { background:#f87171; }
+        .preview-dot:nth-child(2) { background:#fbbf24; }
+        .preview-dot:nth-child(3) { background:#34d399; }
+        .preview-url { flex:1; background:var(--surface); border:1px solid var(--border); border-radius:.45rem; padding:.25rem .7rem; font-size:.8rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .preview-body { padding:1.1rem 1.2rem 1.3rem; }
+        .preview-body h3 { margin:0 0 .2rem; font-size:1rem; }
+        .preview-body .sub { color:var(--muted); font-size:.85rem; margin:0 0 .9rem; }
+        .preview-row { display:flex; align-items:center; gap:.8rem; padding:.55rem 0; border-bottom:1px solid var(--border); }
+        .preview-row:last-child { border-bottom:none; }
+        .preview-row .vbar { flex:1; }
+        .preview-row .v { font-weight:800; font-variant-numeric:tabular-nums; min-width:64px; text-align:right; }
+        .vbar { height:8px; border-radius:99px; background:var(--surface-2); border:1px solid var(--border); overflow:hidden; }
+        .vbar > span { display:block; height:100%; background:var(--accent); }
+
+        /* ===== Pola Webflow: strip "dibangun dengan" ===== */
+        .stack-strip { display:flex; flex-wrap:wrap; gap:.6rem 2rem; justify-content:center; align-items:center; padding:1.1rem 0; }
+        .stack-strip .stack-label { color:var(--muted); font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+        .stack-strip .stack-item { font-weight:800; font-size:1rem; color:var(--muted); }
+
+        /* ===== Pola Webflow: bento grid fitur ===== */
+        .grid-bento { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.1rem; }
+        .grid-bento .span-2 { grid-column:span 2; }
+        .mini-steps { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.9rem; }
+        .mini-steps .chip { font-size:.8rem; }
+
+        /* ===== Pola Webflow: stepper horizontal ===== */
+        .stepper { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4, 1fr); gap:1.1rem; position:relative; }
+        .stepper::before { content:""; position:absolute; top:17px; left:6%; right:6%; border-top:2px dashed var(--border); }
+        .stepper li { position:relative; }
+        .stepper .step-num { position:relative; z-index:1; }
+
+        /* ===== Pola Webflow: kutipan verifikasi ===== */
+        .quote-card { max-width:760px; margin:0 auto; text-align:center; }
+        .quote-card blockquote { font-size:1.25rem; font-weight:700; line-height:1.5; margin:0 0 .8rem; }
+        .quote-card blockquote::before { content:"\201C"; color:var(--accent); font-size:2.2rem; line-height:0; vertical-align:-.35em; margin-right:.15rem; }
+        .quote-card cite { color:var(--muted); font-style:normal; font-size:.9rem; }
+
         @media (max-width: 760px) {
             .hero h1 { font-size:1.8rem; }
             .nav-links a:not(.btn) { display:none; }
             section.block { padding:2.2rem 0; }
+            .grid-bento { grid-template-columns:1fr; }
+            .grid-bento .span-2 { grid-column:auto; }
+            .stepper { grid-template-columns:1fr; }
+            .stepper::before { display:none; }
         }
     </style>
 </head>
@@ -210,7 +260,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     // Bagian di bawah hero: kartu, tabel, dan CTA muncul saat di-scroll.
-    gsap.utils.toArray('section.block .card, section.block .table-wrap, section.block .cta, section.block h2, section.block .intro').forEach(function (el) {
+    gsap.utils.toArray('section.block .card, section.block .table-wrap, section.block .cta, section.block h2, section.block .intro, section.block .stack-item, .anim-reveal').forEach(function (el) {
         gsap.from(el, {
             y: 30, opacity: 0, duration: 0.7, ease: 'power3.out',
             scrollTrigger: { trigger: el, start: 'top 88%', once: true }
