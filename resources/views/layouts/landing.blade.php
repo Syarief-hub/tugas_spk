@@ -30,18 +30,27 @@
         .wrap { max-width:1100px; margin:0 auto; padding:0 1.2rem; }
 
         /* ===== Navbar atas ===== */
-        .topnav { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--border); }
+        .topnav { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.86); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--border); transition:box-shadow .25s ease; }
+        .topnav::before { content:""; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--accent) 0%, #38bdf8 50%, var(--accent) 100%); }
+        .topnav.scrolled { box-shadow:0 8px 28px rgba(16,24,40,.12); }
         .topnav .wrap { display:flex; align-items:center; gap:1.4rem; padding-top:.7rem; padding-bottom:.7rem; }
         .brand { display:flex; gap:.6rem; align-items:center; text-decoration:none; color:var(--text); margin-right:auto; }
         .brand-mark {
-            width:38px; height:38px; flex:0 0 38px; border-radius:.6rem; background:var(--accent); color:var(--on-accent);
-            display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.78rem;
+            width:38px; height:38px; flex:0 0 38px; border-radius:.6rem; background:linear-gradient(135deg, var(--accent-strong), var(--accent) 55%, #3b82f6); color:var(--on-accent);
+            display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.78rem; box-shadow:0 4px 12px rgba(30,64,175,.35);
+            transition:transform .2s ease;
         }
+        .brand:hover .brand-mark { transform:rotate(-6deg) scale(1.06); }
         .brand-name { font-weight:800; line-height:1.25; font-size:.95rem; }
         .brand-sub { color:var(--muted); font-size:.72rem; }
         .nav-links { display:flex; gap:1.2rem; align-items:center; }
         .nav-links a { color:var(--text); text-decoration:none; font-weight:600; font-size:.92rem; }
-        .nav-links a:hover { color:var(--accent); }
+        .nav-links a:not(.btn) { position:relative; padding:.35rem .1rem; transition:color .2s ease; }
+        .nav-links a:not(.btn)::after { content:""; position:absolute; left:0; right:0; bottom:-2px; height:2px; border-radius:2px; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .25s ease; }
+        .nav-links a:not(.btn):hover { color:var(--accent-strong); }
+        .nav-links a:not(.btn):hover::after { transform:scaleX(1); }
+        .nav-links a.btn { color:var(--on-accent); box-shadow:0 4px 14px rgba(30,64,175,.28); transition:transform .2s ease, box-shadow .2s ease, filter .2s ease; }
+        .nav-links a.btn:hover { transform:translateY(-1px); box-shadow:0 8px 20px rgba(30,64,175,.35); }
 
         /* ===== Tombol & lencana ===== */
         .btn { display:inline-block; background:var(--accent); color:var(--on-accent); border:1px solid var(--accent); padding:.6rem 1.2rem; border-radius:.55rem; cursor:pointer; font-weight:700; font-size:.95rem; text-decoration:none; }
@@ -207,6 +216,15 @@
 <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    // Navbar: beri bayangan saat halaman di-scroll (efek kaca tetap aktif).
+    (function () {
+        var nav = document.querySelector('.topnav');
+        if (!nav) return;
+        var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+    })();
+
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var hasGsap = typeof window.gsap !== 'undefined';
     var hasTrigger = hasGsap && typeof window.ScrollTrigger !== 'undefined';
