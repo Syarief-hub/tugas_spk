@@ -16,6 +16,8 @@ class HomeController extends Controller
             'alternativesCount' => Alternative::count(),
             'scoresCount' => Score::count(),
             'totalWeight' => (float) Criterion::sum('weight'),
+            'criteria' => Criterion::orderBy('code')->get(),
+            'alternatives' => Alternative::orderBy('code')->get(),
         ]);
     }
 }
