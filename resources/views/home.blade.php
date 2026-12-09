@@ -46,7 +46,7 @@
                         @foreach ($topRanking as $row)
                             <div class="preview-row">
                                 <span class="rank rank-{{ $row['rank'] <= 3 ? $row['rank'] : 'x' }}">{{ $row['rank'] }}</span>
-                                <strong style="min-width:150px">{{ $altByCode[$row['code']]->name ?? $row['name'] }}</strong>
+                                <strong class="pv-name">{{ $altByCode[$row['code']]->name ?? $row['name'] }}</strong>
                                 <div class="vbar"><span style="width:{{ round(((float) $row['value']) * 100, 2) }}%"></span></div>
                                 <span class="v">V = {{ number_format((float) $row['value'], 4, ',', '.') }}</span>
                             </div>

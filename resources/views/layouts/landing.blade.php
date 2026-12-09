@@ -56,6 +56,14 @@
         .nav-links a.btn { color:var(--on-accent); box-shadow:0 4px 14px rgba(30,64,175,.28); transition:transform .2s ease, box-shadow .2s ease, filter .2s ease; }
         .nav-links a.btn:hover { transform:translateY(-1px); box-shadow:0 8px 20px rgba(30,64,175,.35); }
 
+        /* ===== Tombol hamburger (hanya tampil di layar sempit) ===== */
+        .nav-toggle { display:none; width:44px; height:44px; flex:0 0 44px; padding:0; border:1px solid var(--border); border-radius:.55rem; background:var(--surface); cursor:pointer; flex-direction:column; align-items:center; justify-content:center; gap:5px; }
+        .nav-toggle span { display:block; width:20px; height:2px; border-radius:2px; background:var(--text); transition:transform .2s ease, opacity .2s ease; }
+        .topnav.nav-open .nav-toggle span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+        .topnav.nav-open .nav-toggle span:nth-child(2) { opacity:0; }
+        .topnav.nav-open .nav-toggle span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+        .preview-row .pv-name { min-width:150px; }
+
         /* ===== Tombol & lencana ===== */
         .btn { display:inline-block; background:var(--accent); color:var(--on-accent); border:1px solid var(--accent); padding:.6rem 1.2rem; border-radius:.55rem; cursor:pointer; font-weight:700; font-size:.95rem; text-decoration:none; }
         .btn:hover { filter:brightness(1.07); }
@@ -162,14 +170,65 @@
         .quote-card blockquote::before { content:"\201C"; color:var(--accent); font-size:2.2rem; line-height:0; vertical-align:-.35em; margin-right:.15rem; }
         .quote-card cite { color:var(--muted); font-style:normal; font-size:.9rem; }
 
-        @media (max-width: 760px) {
-            .hero h1 { font-size:2rem; }
-            .nav-links a:not(.btn) { display:none; }
-            section.block { padding:2.2rem 0; }
-            .grid-bento { grid-template-columns:1fr; }
-            .grid-bento .span-2 { grid-column:auto; }
-            .stepper { grid-template-columns:1fr; }
+        /* ===== Tampilan mobile: breakpoint bertingkat ===== */
+        @media (max-width: 860px) {
+            /* Navbar: tautan masuk ke panel hamburger di bawah bilah atas */
+            .nav-toggle { display:inline-flex; }
+            .nav-links {
+                display:none; position:absolute; top:100%; left:0; right:0;
+                flex-direction:column; align-items:stretch; gap:0;
+                background:var(--surface); border-bottom:1px solid var(--border);
+                box-shadow:var(--shadow-lg); padding:.5rem 1.2rem 1rem;
+            }
+            .topnav.nav-open .nav-links { display:flex; }
+            .nav-links a:not(.btn) { display:flex; align-items:center; min-height:44px; padding:.6rem .1rem; border-bottom:1px solid var(--border); }
+            .nav-links a:not(.btn)::after { display:none; }
+            .nav-links a.btn { margin-top:.7rem; min-height:44px; display:flex; align-items:center; justify-content:center; }
+
+            .hero { padding:3rem 0 2.4rem; }
+            .hero h1 { font-size:clamp(1.9rem, 6.5vw, 2.5rem); }
+            .hero p.lead { font-size:1.08rem; }
+            .hero-stats { display:grid; grid-template-columns:repeat(2, 1fr); gap:1.1rem 1.4rem; }
+            section.block { padding:2.4rem 0; }
+            section.block h2 { font-size:clamp(1.45rem, 4.5vw, 1.9rem); }
+            .grid-bento { grid-template-columns:repeat(2, 1fr); }
+            .stepper { grid-template-columns:repeat(2, 1fr); }
             .stepper::before { display:none; }
+        }
+        @media (max-width: 640px) {
+            .wrap { padding:0 1rem; }
+            .btn { min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
+            .hero h1 { font-size:clamp(1.7rem, 8vw, 2.1rem); }
+            /* Hero menumpuk vertikal, tombol CTA lebar penuh */
+            .hero-cta { flex-direction:column; align-items:stretch; }
+            .hero-cta .btn { width:100%; text-align:center; }
+            /* Pratinjau dashboard di hero mengecil proporsional */
+            .hero-preview { margin-top:2rem; }
+            .preview-body { padding:.95rem 1rem 1.1rem; }
+            .preview-row { flex-wrap:wrap; row-gap:.35rem; }
+            .preview-row .pv-name { min-width:0; flex:1 1 130px; }
+            .preview-row .vbar { flex:1 1 140px; }
+            .grid-3, .grid-2, .grid-bento { grid-template-columns:1fr; }
+            .grid-bento .span-2 { grid-column:auto; }
+            /* Stepper Cara Kerja menjadi vertikal */
+            .stepper { grid-template-columns:1fr; }
+            .cta { padding:1.7rem 1.2rem; }
+            .cta .btn { width:100%; margin-left:0 !important; }
+            .cta .btn + .btn { margin-top:.6rem; }
+            /* Tabel bisa digeser horizontal, kolom pertama lengket */
+            .table-wrap table { min-width:580px; }
+            .table-wrap th:first-child, .table-wrap td:first-child { position:sticky; left:0; z-index:1; background:var(--surface); }
+            .table-wrap thead th:first-child { background:var(--surface-2); z-index:2; }
+            .table-wrap tbody tr:nth-child(even) td:first-child { background:var(--surface-2); }
+            footer.site .wrap { flex-direction:column; align-items:flex-start; gap:.4rem; }
+        }
+        @media (max-width: 400px) {
+            /* Statistik hero menjadi satu kolom */
+            .hero-stats { grid-template-columns:1fr; }
+            .brand-sub { display:none; }
+            .brand-name { font-size:.88rem; }
+            .stack-strip { gap:.45rem 1.1rem; }
+            .preview-url { display:none; }
         }
     </style>
 </head>
@@ -183,7 +242,7 @@
                 <span class="brand-sub">Sistem Pendukung Keputusan · TOPSIS</span>
             </span>
         </a>
-        <nav class="nav-links">
+        <nav class="nav-links" id="nav-links">
             <a href="#tentang">Tentang</a>
             <a href="#metode">Metode</a>
             <a href="#fitur">Fitur</a>
@@ -191,6 +250,9 @@
             <a href="{{ route('topsis.index') }}">Hasil TOPSIS</a>
             <a class="btn" href="{{ route('criteria.index') }}">Buka Aplikasi</a>
         </nav>
+        <button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-links">
+            <span></span><span></span><span></span>
+        </button>
     </div>
 </header>
 
@@ -227,6 +289,24 @@ document.addEventListener('DOMContentLoaded', function () {
         var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
+    })();
+
+    // Menu hamburger (layar ≤860px): buka/tutup panel tautan navigasi.
+    // Memilih tautan atau menekan Escape menutup panel kembali; tautan jangkar
+    // tetap diteruskan ke penanganan Lenis di bawah.
+    (function () {
+        var nav = document.querySelector('.topnav');
+        var toggle = document.querySelector('.nav-toggle');
+        if (!nav || !toggle) return;
+        var setOpen = function (open) {
+            nav.classList.toggle('nav-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('nav-open')); });
+        nav.querySelectorAll('.nav-links a').forEach(function (a) {
+            a.addEventListener('click', function () { setOpen(false); });
+        });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
     })();
 
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

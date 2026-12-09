@@ -53,6 +53,8 @@
         .nav a svg { width:18px; height:18px; flex:0 0 18px; }
         .nav a:hover { background:rgba(255,255,255,.08); color:#fff; }
         .nav a.active { background:rgba(59,130,246,.25); color:#fff; box-shadow:inset 3px 0 0 #60a5fa; }
+        /* Tombol hamburger dashboard (hanya tampil di layar sangat sempit) */
+        .nav-toggle { display:none; align-items:center; gap:.5rem; margin-left:auto; min-height:44px; padding:.5rem .8rem; border-radius:.55rem; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08); color:#fff; font:inherit; font-weight:700; font-size:.9rem; cursor:pointer; }
         .sidebar-foot { margin-top:auto; color:#93a7c9; font-size:.75rem; line-height:1.5; padding:.6rem .4rem 0; border-top:1px solid rgba(255,255,255,.12); }
         .sidebar-foot strong { color:#dbe4f3; }
         .main { flex:1; min-width:0; padding:0 1.8rem 2.5rem; }
@@ -167,8 +169,52 @@
             .layout { flex-direction:column; }
             .sidebar { width:100%; flex:none; height:auto; position:static; border-right:none; border-bottom:1px solid var(--border); }
             .nav { flex-direction:row; flex-wrap:wrap; }
+            .nav a { min-height:44px; }
             .nav-label, .sidebar-foot { display:none; }
-            .main { padding:1.1rem 1rem 2rem; }
+            .main { padding:0 1rem 2rem; }
+            /* Bilah atas membungkus rapi, kartu statistik dua kolom */
+            .topbar { flex-wrap:wrap; row-gap:.5rem; }
+            .stats { grid-template-columns:repeat(2, 1fr); }
+        }
+        @media (max-width: 640px) {
+            /* Menu dashboard masuk ke hamburger di bilah atas */
+            .nav-toggle { display:inline-flex; }
+            .sidebar .nav { display:none; }
+            .sidebar.nav-open .nav { display:flex; flex-direction:column; flex-wrap:nowrap; gap:.25rem; }
+            .btn { min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
+            .btn-sm { min-height:40px; }
+            /* Isian 16px mencegah zoom otomatis di peramban ponsel */
+            input, select, textarea { font-size:16px; }
+            /* Kepala halaman menumpuk, tombol aksi lebar penuh */
+            .page-head { flex-direction:column; }
+            .page-head .actions { width:100%; padding-top:0; }
+            .page-head .actions .btn { width:100%; }
+            .page-head h1 { font-size:1.45rem; }
+            .card { padding:1.05rem 1rem; }
+            .form-actions { flex-wrap:wrap; }
+            .form-actions .btn { flex:1 1 auto; }
+            /* Tabel tetap dalam wadah gulir horizontal, kolom pertama lengket */
+            .table-wrap table { min-width:600px; }
+            .table-wrap th:first-child, .table-wrap td:first-child { position:sticky; left:0; z-index:1; background:var(--surface); }
+            .table-wrap thead th:first-child { background:var(--surface-2); z-index:2; }
+            .table-wrap tbody tr:nth-child(even) td:first-child { background:var(--surface-2); }
+            .table-wrap tbody tr:hover td:first-child { background:var(--accent-soft); }
+            .table-wrap tr.row-top td:first-child { background:var(--gold-bg); }
+            /* Sel matriks tetap nyaman diisi dari ponsel */
+            td input { min-width:88px; min-height:42px; padding:.45rem .5rem; }
+            /* Bilah nilai V menyempit agar kolom peringkat tetap terbaca */
+            .vbar { min-width:56px; }
+            /* Modal tambah/ubah menjadi hampir layar penuh */
+            dialog.modal { width:calc(100vw - 1rem); max-height:calc(100dvh - 1.5rem); }
+            .modal-body { max-height:calc(100dvh - 8rem); overflow-y:auto; padding:.9rem 1rem 1.1rem; }
+            .modal-close { width:40px; height:40px; }
+        }
+        @media (max-width: 400px) {
+            /* Kartu statistik menjadi satu kolom */
+            .stats { grid-template-columns:1fr; }
+            .brand-sub { display:none; }
+            .topbar-actions { width:100%; }
+            .topbar-actions .btn { flex:1 1 auto; }
         }
     </style>
 </head>
@@ -181,6 +227,10 @@
                 <div class="brand-name">Prioritas Perbaikan Fitur SIAT</div>
                 <div class="brand-sub">Sistem Pendukung Keputusan · TOPSIS</div>
             </div>
+            <button class="nav-toggle" type="button" aria-label="Buka menu dashboard" aria-expanded="false">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                Menu
+            </button>
         </div>
         <nav class="nav">
             <div class="nav-label">Menu Utama</div>
@@ -246,6 +296,15 @@
 </div>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    // Menu hamburger dashboard (layar ≤640px): buka/tutup daftar menu di bilah atas.
+    var sbToggle = document.querySelector('.nav-toggle');
+    var sidebar = document.querySelector('.sidebar');
+    if (sbToggle && sidebar) {
+        sbToggle.addEventListener('click', function () {
+            var open = sidebar.classList.toggle('nav-open');
+            sbToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+    }
     // Buka modal dari tombol [data-modal-open="id-dialog"].
     document.querySelectorAll('[data-modal-open]').forEach(function (btn) {
         btn.addEventListener('click', function () {
