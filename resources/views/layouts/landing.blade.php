@@ -45,8 +45,8 @@
             transition:transform .2s ease;
         }
         .brand:hover .brand-mark { transform:rotate(-6deg) scale(1.06); }
-        .brand-name { font-weight:800; line-height:1.25; font-size:.95rem; }
-        .brand-sub { color:var(--muted); font-size:.72rem; }
+        .brand-name { display:block; font-weight:800; line-height:1.2; font-size:.95rem; }
+        .brand-sub { display:block; color:var(--muted); font-size:.72rem; line-height:1.2; }
         .nav-links { display:flex; gap:1.2rem; align-items:center; }
         .nav-links a { color:var(--text); text-decoration:none; font-weight:600; font-size:.92rem; }
         .nav-links a:not(.btn) { position:relative; padding:.35rem .1rem; transition:color .2s ease; }
@@ -308,7 +308,7 @@
         <a class="brand" href="{{ route('home') }}">
             <span class="brand-mark">SPK</span>
             <span>
-                <span class="brand-name">SPK TOPSIS SIAT</span><br>
+                <span class="brand-name">SPK TOPSIS SIAT</span>
                 <span class="brand-sub">Universitas Negeri Gorontalo</span>
             </span>
         </a>
