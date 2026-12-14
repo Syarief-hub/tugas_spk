@@ -210,6 +210,47 @@
             .appbar-actions { display:none; }
         }
 
+
+        /* ===== Penyempurnaan mobile HP (360–430px) ===== */
+        html, body { overflow-x:clip; }
+        img, svg { max-width:100%; }
+        .table-wrap { -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
+        @media (max-width: 640px) {
+            .appbar-inner { gap:.6rem; padding-top:.55rem; padding-bottom:.55rem; }
+            .brand-mark { width:36px; height:36px; flex-basis:36px; }
+            .brand-name { font-size:.9rem; }
+            .tabs-inner { gap:1.2rem; padding-left:1rem; padding-right:1rem; }
+            .tabs a { display:inline-flex; align-items:center; min-height:44px; padding:.55rem .1rem; font-size:.9rem; }
+            .main { padding:1.1rem 1rem 1.8rem; }
+            .page-head { gap:.8rem; }
+            .page-head .actions { flex-direction:column; gap:.55rem; }
+            .page-head .actions .btn { min-height:48px; }
+            /* Kartu prioritas membentang penuh, statistik lain dua kolom */
+            .stats { gap:.7rem; }
+            .stat { padding:.9rem; }
+            .stat-priority { grid-column:1 / -1; }
+            .stat .value { font-size:1.5rem; overflow-wrap:anywhere; }
+            .step-title { flex-wrap:wrap; }
+            .card h2 { font-size:1.02rem; }
+            /* Petunjuk visual tabel dapat digeser */
+            .table-wrap { box-shadow:inset -14px 0 14px -14px rgba(0,99,90,.35), var(--shadow); }
+            th, td { padding:.55rem .6rem; }
+            .actions-cell .btn, .actions-cell a.btn { min-height:44px; padding:.5rem .75rem; margin-bottom:.35rem; }
+            /* Formulir & modal: tombol besar, bertumpuk rapi */
+            .form-actions { flex-direction:column-reverse; align-items:stretch; gap:.55rem; }
+            .form-actions .btn { width:100%; min-height:48px; }
+            dialog.modal { border-radius:.9rem; }
+            .modal-head { padding:.9rem 1rem .75rem; }
+            .modal-head h2 { font-size:1.05rem; }
+            .modal-close { width:44px; height:44px; }
+            footer.foot { flex-direction:column; gap:.25rem; }
+        }
+        @media (max-width: 400px) {
+            .stats { grid-template-columns:repeat(2, 1fr); }
+            .stat .value { font-size:1.3rem; }
+            .brand-name { font-size:.85rem; }
+        }
+
         /* ===== Cetak laporan: hanya isi halaman, tanpa navigasi ===== */
         .print-only { display:none; }
         @media print {

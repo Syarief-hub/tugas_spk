@@ -256,6 +256,48 @@
             .stack-strip { gap:.45rem 1.1rem; }
             .preview-url { display:none; }
         }
+
+        /* ===== Penyempurnaan mobile HP (360–430px) ===== */
+        html, body { overflow-x:clip; }
+        img, svg { max-width:100%; }
+        .nav-cta-mobile { display:none; }
+        .table-wrap { -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
+        @media (max-width: 860px) {
+            .brand { min-width:0; }
+            .brand-name, .brand-sub { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; }
+            /* Tombol masuk tetap terlihat di bilah atas, tidak tersembunyi di panel menu */
+            .nav-cta-mobile { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.5rem .9rem; flex:0 0 auto; }
+            .nav-links a.btn { display:none; }
+            .topnav .wrap { gap:.6rem; }
+            .hero-grid { gap:1.6rem; }
+        }
+        @media (max-width: 640px) {
+            .brand-sub { display:none; }
+            .brand-name { font-size:.9rem; }
+            .brand-mark { width:34px; height:34px; flex-basis:34px; }
+            .hero { padding:2.2rem 0 2rem; }
+            .hero-eyebrow, .eyebrow { letter-spacing:.09em; font-size:.72rem; }
+            .hero p.lead { font-size:1.02rem; }
+            .btn-lg { min-height:48px; font-size:1rem; }
+            .summary-card { padding:1.1rem 1rem; }
+            .summary-grid { gap:.6rem; }
+            .summary-box { padding:.75rem .8rem; }
+            .summary-box .num { font-size:1.45rem; }
+            section.block { padding:2rem 0; }
+            .card { padding:1.05rem 1rem; }
+            .alt-card { padding:.9rem; gap:.7rem; }
+            .cta { padding:1.6rem 1.1rem; }
+            .cta h2 { font-size:1.35rem; }
+            footer.site { padding:1.4rem 0; }
+            /* Petunjuk visual tabel dapat digeser: bayangan tepi kanan */
+            .table-wrap { box-shadow:inset -14px 0 14px -14px rgba(0,99,90,.35), var(--shadow); }
+            th, td { padding:.55rem .6rem; }
+        }
+        @media (max-width: 400px) {
+            .nav-cta-mobile { padding:.5rem .7rem; font-size:.88rem; }
+            .summary-box .num { font-size:1.3rem; }
+            .summary-box .lbl { font-size:.66rem; }
+        }
     </style>
 </head>
 <body>
@@ -275,6 +317,7 @@
             <a href="#hasil-peringkat">Hasil Peringkat</a>
             <a class="btn" href="{{ route('criteria.index') }}">Masuk ke Aplikasi</a>
         </nav>
+        <a class="btn nav-cta-mobile" href="{{ route('criteria.index') }}" aria-label="Masuk ke Aplikasi">Masuk</a>
         <button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-links">
             <span></span><span></span><span></span>
         </button>
