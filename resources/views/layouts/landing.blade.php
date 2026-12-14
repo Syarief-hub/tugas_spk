@@ -274,7 +274,7 @@
             .hero-grid { gap:1.6rem; }
         }
         @media (max-width: 640px) {
-            .brand-sub { display:none; }
+            .brand-sub { display:block; font-size:.66rem; line-height:1.2; }
             .brand-name { font-size:.85rem; }
             .brand-mark { width:34px; height:34px; flex-basis:34px; }
             .hero { padding:2.2rem 0 2rem; }
