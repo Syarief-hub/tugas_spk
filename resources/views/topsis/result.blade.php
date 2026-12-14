@@ -3,10 +3,19 @@
 @section('title', 'Hasil TOPSIS')
 
 @section('content')
+    <div class="print-only print-head">
+        <div class="print-title">SPK Prioritas Perbaikan Fitur SIAT — Metode TOPSIS</div>
+        <div class="print-meta">Laporan hasil perhitungan &middot; dicetak {{ now()->format('d-m-Y H:i') }}</div>
+    </div>
+
     <div class="page-head">
         <div>
             <h1>Hasil Perhitungan TOPSIS</h1>
             <p class="sub">Seluruh angka di halaman ini dihitung oleh mesin TOPSIS Python dan ditampilkan langkah demi langkah.</p>
+        </div>
+        <div class="actions">
+            <button class="btn btn-ghost" type="button" id="btn-export-csv">Unduh CSV</button>
+            <button class="btn" type="button" id="btn-print-report">Cetak Laporan</button>
         </div>
     </div>
 
@@ -183,4 +192,55 @@
             </p>
         </div>
     @endif
+
+    <script>
+    (function () {
+        var criteria = @json($criteria->map(fn ($c) => ['code' => $c->code, 'name' => $c->name, 'attribute' => $c->attribute, 'weight' => (float) $c->weight])->values());
+        var alternatives = @json($alternatives->map(fn ($a) => ['code' => $a->code, 'name' => $a->name])->values());
+        var decisionMatrix = @json($result['decision_matrix']);
+        var distances = @json($result['distances']);
+        var ranking = @json($result['ranking']);
+
+        function cell(value) {
+            var text = String(value === null || value === undefined ? '' : value);
+            return /[",\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+        }
+        function row(values) { return values.map(cell).join(','); }
+
+        document.getElementById('btn-print-report').addEventListener('click', function () {
+            window.print();
+        });
+
+        document.getElementById('btn-export-csv').addEventListener('click', function () {
+            var lines = [];
+            lines.push(row(['SPK Prioritas Perbaikan Fitur SIAT - Metode TOPSIS']));
+            lines.push('');
+            lines.push(row(['Kriteria', 'Nama', 'Atribut', 'Bobot (%)']));
+            criteria.forEach(function (c) { lines.push(row([c.code, c.name, c.attribute, c.weight])); });
+            lines.push('');
+            lines.push(row(['Matriks Keputusan'].concat(criteria.map(function (c) { return c.code; }))));
+            alternatives.forEach(function (a) {
+                lines.push(row([a.code + ' - ' + a.name].concat(criteria.map(function (c) {
+                    return decisionMatrix[a.code] ? decisionMatrix[a.code][c.code] : '';
+                }))));
+            });
+            lines.push('');
+            lines.push(row(['Peringkat', 'Kode', 'Alternatif', 'D+', 'D-', 'Nilai Preferensi (V)']));
+            ranking.forEach(function (r) {
+                var d = distances[r.code] || {};
+                lines.push(row([r.rank, r.code, r.name, d.d_plus, d.d_minus, r.value]));
+            });
+
+            var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+            var url = URL.createObjectURL(blob);
+            var link = document.createElement('a');
+            link.href = url;
+            link.download = 'hasil-topsis-siat.csv';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            URL.revokeObjectURL(url);
+        });
+    })();
+    </script>
 @endsection

@@ -70,7 +70,7 @@
         .page-head { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:1.2rem; }
         .page-head h1 { margin:0; font-size:1.7rem; font-weight:800; line-height:1.25; }
         .page-head .sub { color:var(--muted); margin:.3rem 0 0; max-width:60ch; }
-        .page-head .actions { flex:0 0 auto; padding-top:.15rem; }
+        .page-head .actions { flex:0 0 auto; padding-top:.15rem; display:flex; gap:.6rem; flex-wrap:wrap; justify-content:flex-end; }
 
         /* ===== Kartu & statistik ===== */
         .card { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:1.25rem 1.35rem; margin:0 0 1.1rem; box-shadow:var(--shadow); }
@@ -215,6 +215,32 @@
             .brand-sub { display:none; }
             .topbar-actions { width:100%; }
             .topbar-actions .btn { flex:1 1 auto; }
+        }
+
+        /* ===== Cetak laporan: hanya isi halaman, tanpa navigasi ===== */
+        .print-only { display:none; }
+        @media print {
+            @page { size:A4; margin:14mm; }
+            body { background:#fff; font-size:11pt; line-height:1.45; }
+            .sidebar, .topbar, .page-head .actions, .alert, footer.foot { display:none !important; }
+            .layout { display:block; min-height:auto; }
+            .main { padding:0; }
+            .content { max-width:none; }
+            .print-only { display:block; }
+            .print-head { border-bottom:2px solid var(--accent); padding-bottom:.6rem; margin-bottom:1rem; }
+            .print-head .print-title { font-size:16pt; font-weight:800; color:var(--accent-strong); }
+            .print-head .print-meta { color:var(--muted); font-size:10pt; }
+            .page-head { margin-bottom:.8rem; }
+            .page-head h1 { font-size:15pt; }
+            .card, .stat { box-shadow:none; break-inside:avoid; }
+            .stats { grid-template-columns:repeat(3, 1fr); }
+            .table-wrap { overflow:visible; box-shadow:none; }
+            .table-wrap table { min-width:0; }
+            th, td { padding:.35rem .45rem; font-size:10pt; }
+            thead { display:table-header-group; }
+            tr { break-inside:avoid; }
+            .vbar { display:none; }
+            * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
         }
     </style>
 </head>
