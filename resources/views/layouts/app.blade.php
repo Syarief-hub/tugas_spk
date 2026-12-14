@@ -27,45 +27,37 @@
         h1, h2, h3 { letter-spacing:-0.02em; }
         a { color:var(--accent); }
 
-        /* ===== Struktur dashboard: sidebar teal sangat gelap + konten ===== */
-        .layout { display:flex; min-height:100vh; }
-        .sidebar {
-            width:256px; flex:0 0 256px; color:#D9EFE9;
-            background:#06302B;
-            padding:1.1rem .9rem;
-            position:sticky; top:0; height:100vh; display:flex; flex-direction:column; gap:1rem;
-        }
-        .brand { display:flex; gap:.65rem; align-items:center; padding:.2rem .4rem .9rem; border-bottom:1px solid rgba(255,255,255,.12); }
+        /* ===== Struktur aplikasi: top bar putih + tab navigasi (referensi Stitch) ===== */
+        .appbar-wrap { position:sticky; top:0; z-index:20; background:var(--surface); }
+        .appbar { border-bottom:1px solid var(--border); }
+        .appbar-inner { max-width:1180px; margin:0 auto; padding:.7rem 1.8rem; display:flex; align-items:center; gap:1rem; }
+        .btn-back { flex:0 0 auto; display:inline-flex; align-items:center; gap:.35rem; padding:.42rem .75rem; border:1px solid var(--border); border-radius:.55rem; background:var(--surface); color:var(--muted); text-decoration:none; font-weight:700; font-size:.88rem; transition:background .15s ease, color .15s ease; }
+        .btn-back:hover { background:var(--surface-2); color:var(--accent); }
+        .brand { display:flex; gap:.65rem; align-items:center; min-width:0; }
         .brand-mark {
             width:40px; height:40px; flex:0 0 40px; border-radius:.65rem;
-            background:var(--accent-container); color:#fff;
-            display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.8rem; letter-spacing:.02em;
-            box-shadow:none;
+            background:var(--accent); color:#fff;
+            display:flex; align-items:center; justify-content:center;
         }
-        .brand-name { font-weight:800; line-height:1.25; font-size:.95rem; color:#fff; }
-        .brand-sub { color:#9FC4BB; font-size:.75rem; }
-        .nav { display:flex; flex-direction:column; gap:.25rem; }
-        .nav-label { font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:#7FA79D; padding:.4rem .55rem .2rem; }
-        .nav a {
-            display:flex; align-items:center; gap:.6rem; padding:.55rem .6rem; border-radius:.55rem;
-            color:#C4DDD6; text-decoration:none; font-weight:600; font-size:.92rem;
-            transition:background .15s ease, color .15s ease;
-        }
-        .nav a svg { width:18px; height:18px; flex:0 0 18px; }
-        .nav a:hover { background:rgba(255,255,255,.08); color:#fff; }
-        .nav a.active { background:rgba(0,131,120,.35); color:#fff; box-shadow:inset 3px 0 0 #2DD4BF; }
-        /* Tombol hamburger dashboard (hanya tampil di layar sangat sempit) */
-        .nav-toggle { display:none; align-items:center; gap:.5rem; margin-left:auto; min-height:44px; padding:.5rem .8rem; border-radius:.55rem; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08); color:#fff; font:inherit; font-weight:700; font-size:.9rem; cursor:pointer; }
-        .sidebar-foot { margin-top:auto; color:#9FC4BB; font-size:.75rem; line-height:1.5; padding:.6rem .4rem 0; border-top:1px solid rgba(255,255,255,.12); }
-        .sidebar-foot strong { color:#D9EFE9; }
-        .main { flex:1; min-width:0; padding:0 1.8rem 2.5rem; }
-        .content { max-width:1060px; margin:0 auto; }
+        .brand-mark svg { width:22px; height:22px; }
+        .brand-name { font-weight:800; line-height:1.25; font-size:1rem; color:var(--text); white-space:nowrap; }
+        .brand-sub { color:var(--faint); font-size:.78rem; white-space:nowrap; }
+        .appbar-actions { margin-left:auto; display:flex; gap:.6rem; align-items:center; flex:0 0 auto; }
 
-        /* ===== Bilah atas aplikasi (breadcrumb + aksi cepat) ===== */
-        .topbar { position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.75rem 0; margin-bottom:1.2rem; background:rgba(245,251,248,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
-        .crumbs { color:var(--muted); font-size:.85rem; font-weight:600; }
-        .crumbs strong { color:var(--text); }
-        .topbar-actions { display:flex; gap:.6rem; align-items:center; }
+        /* Tab navigasi bergaris bawah */
+        .tabs { background:var(--surface); border-bottom:1px solid var(--border); }
+        .tabs-inner { max-width:1180px; margin:0 auto; padding:0 1.8rem; display:flex; gap:1.6rem; overflow-x:auto; scrollbar-width:none; }
+        .tabs-inner::-webkit-scrollbar { display:none; }
+        .tabs a {
+            flex:0 0 auto; padding:.75rem .1rem; margin-bottom:-1px;
+            color:var(--faint); text-decoration:none; font-weight:600; font-size:.94rem; white-space:nowrap;
+            border-bottom:3px solid transparent; transition:color .15s ease, border-color .15s ease;
+        }
+        .tabs a:hover { color:var(--accent); }
+        .tabs a.active { color:var(--accent); font-weight:800; border-bottom-color:var(--accent); }
+
+        .main { padding:1.6rem 1.8rem 2.5rem; }
+        .content { max-width:1180px; margin:0 auto; }
 
         /* ===== Kepala halaman ===== */
         .page-head { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:1.2rem; }
@@ -157,7 +149,7 @@
         .errors { margin:.4rem 0 0; }
         .muted { color:var(--muted); }
         .conclusion { border-left:4px solid var(--accent); }
-        footer.foot { color:var(--muted); font-size:.8rem; margin-top:1.5rem; }
+        footer.foot { display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; justify-content:space-between; color:var(--faint); font-size:.82rem; margin-top:2rem; padding-top:1rem; border-top:1px solid var(--border); }
 
         /* ===== Modal (tambah & ubah kriteria/alternatif) ===== */
         dialog.modal { border:none; border-radius:1rem; padding:0; width:min(540px, calc(100vw - 2rem)); background:var(--surface); color:var(--text); box-shadow:0 20px 60px rgba(16,24,40,.28); }
@@ -170,23 +162,18 @@
         .modal-errors { background:var(--danger-soft); color:var(--danger); border-radius:.6rem; padding:.7rem .9rem; margin-bottom:.6rem; font-size:.9rem; }
         .modal-errors ul { margin:.35rem 0 0; padding-left:1.1rem; }
 
-        /* ===== Layar sempit: sidebar menjadi bilah atas ===== */
+        /* ===== Layar sempit ===== */
         @media (max-width: 860px) {
-            .layout { flex-direction:column; }
-            .sidebar { width:100%; flex:none; height:auto; position:static; border-right:none; border-bottom:1px solid var(--border); }
-            .nav { flex-direction:row; flex-wrap:wrap; }
-            .nav a { min-height:44px; }
-            .nav-label, .sidebar-foot { display:none; }
-            .main { padding:0 1rem 2rem; }
-            /* Bilah atas membungkus rapi, kartu statistik dua kolom */
-            .topbar { flex-wrap:wrap; row-gap:.5rem; }
+            .appbar-inner, .tabs-inner { padding-left:1rem; padding-right:1rem; }
+            .main { padding:1.2rem 1rem 2rem; }
+            .tabs-inner { gap:1.1rem; }
+            /* Kartu statistik dua kolom */
             .stats { grid-template-columns:repeat(2, 1fr); }
         }
         @media (max-width: 640px) {
-            /* Menu dashboard masuk ke hamburger di bilah atas */
-            .nav-toggle { display:inline-flex; }
-            .sidebar .nav { display:none; }
-            .sidebar.nav-open .nav { display:flex; flex-direction:column; flex-wrap:nowrap; gap:.25rem; }
+            .brand-sub { display:none; }
+            .brand-name { font-size:.92rem; white-space:normal; }
+            .appbar-actions .btn { min-height:40px; }
             .btn { min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
             .btn-sm { min-height:40px; }
             /* Isian 16px mencegah zoom otomatis di peramban ponsel */
@@ -218,9 +205,8 @@
         @media (max-width: 400px) {
             /* Kartu statistik menjadi satu kolom */
             .stats { grid-template-columns:1fr; }
-            .brand-sub { display:none; }
-            .topbar-actions { width:100%; }
-            .topbar-actions .btn { flex:1 1 auto; }
+            .btn-back { padding:.42rem .55rem; }
+            .appbar-actions { display:none; }
         }
 
         /* ===== Cetak laporan: hanya isi halaman, tanpa navigasi ===== */
@@ -228,8 +214,7 @@
         @media print {
             @page { size:A4; margin:14mm; }
             body { background:#fff; font-size:11pt; line-height:1.45; }
-            .sidebar, .topbar, .page-head .actions, .alert, footer.foot { display:none !important; }
-            .layout { display:block; min-height:auto; }
+            .appbar-wrap, .page-head .actions, .alert, footer.foot { display:none !important; }
             .main { padding:0; }
             .content { max-width:none; }
             .print-only { display:block; }
@@ -251,57 +236,35 @@
     </style>
 </head>
 <body>
-<div class="layout">
-    <aside class="sidebar">
-        <div class="brand">
-            <div class="brand-mark">SPK</div>
-            <div>
-                <div class="brand-name">Aplikasi SPK TOPSIS SIAT</div>
-                <div class="brand-sub">Universitas Negeri Gorontalo &middot; Kelompok 3 SI-A</div>
+<div class="appbar-wrap">
+    <header class="appbar">
+        <div class="appbar-inner">
+            <a class="btn-back" href="{{ route('home') }}">&larr; Beranda</a>
+            <div class="brand">
+                <div class="brand-mark">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+                </div>
+                <div>
+                    <div class="brand-name">Aplikasi SPK TOPSIS SIAT</div>
+                    <div class="brand-sub">Universitas Negeri Gorontalo &middot; Kelompok 3 SI-A</div>
+                </div>
             </div>
-            <button class="nav-toggle" type="button" aria-label="Buka menu dashboard" aria-expanded="false">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-                Menu
-            </button>
-        </div>
-        <nav class="nav">
-            <div class="nav-label">Menu Utama</div>
-            <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-                Beranda
-            </a>
-            <a href="{{ route('criteria.index') }}" class="{{ request()->routeIs('criteria.*') ? 'active' : '' }}">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1" fill="currentColor"/><circle cx="3.5" cy="12" r="1" fill="currentColor"/><circle cx="3.5" cy="18" r="1" fill="currentColor"/></svg>
-                Kriteria
-            </a>
-            <a href="{{ route('alternatives.index') }}" class="{{ request()->routeIs('alternatives.*') ? 'active' : '' }}">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-                Alternatif
-            </a>
-            <a href="{{ route('scores.index') }}" class="{{ request()->routeIs('scores.*') ? 'active' : '' }}">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
-                Matriks Keputusan
-            </a>
-            <a href="{{ route('topsis.index') }}" class="{{ request()->routeIs('topsis.*') ? 'active' : '' }}">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
-                Hasil TOPSIS
-            </a>
-        </nav>
-        <div class="sidebar-foot">
-            <strong>Metode TOPSIS</strong><br>
-            Laravel 13 &middot; Python 3 &middot; SQLite<br>
-            Perhitungan dijalankan Python, ditampilkan Laravel.
-        </div>
-    </aside>
-
-    <main class="main">
-        <div class="topbar">
-            <div class="crumbs">SPK SIAT <span aria-hidden="true">/</span> <strong>@yield('title', 'Beranda')</strong></div>
-            <div class="topbar-actions">
-                <a class="btn btn-ghost btn-sm" href="{{ route('home') }}">Lihat Beranda</a>
+            <div class="appbar-actions">
                 <a class="btn btn-sm" href="{{ route('topsis.index') }}">Lihat Hasil TOPSIS</a>
             </div>
         </div>
+    </header>
+    <nav class="tabs" aria-label="Navigasi aplikasi">
+        <div class="tabs-inner">
+            <a href="{{ route('criteria.index') }}" class="{{ request()->routeIs('criteria.*') ? 'active' : '' }}">Kriteria &amp; Bobot</a>
+            <a href="{{ route('alternatives.index') }}" class="{{ request()->routeIs('alternatives.*') ? 'active' : '' }}">Alternatif Fitur</a>
+            <a href="{{ route('scores.index') }}" class="{{ request()->routeIs('scores.*') ? 'active' : '' }}">Matriks Keputusan</a>
+            <a href="{{ route('topsis.index') }}" class="{{ request()->routeIs('topsis.*') ? 'active' : '' }}">Hasil TOPSIS</a>
+        </div>
+    </nav>
+</div>
+
+<main class="main">
         <div class="content">
             @if (session('success'))
                 <div class="alert alert-success">{{ session('success') }}</div>
@@ -322,21 +285,14 @@
 
             @yield('content')
 
-            <footer class="foot">SPK Prioritas Perbaikan Fitur SIAT — Universitas Negeri Gorontalo &middot; Metode TOPSIS</footer>
+            <footer class="foot">
+                <span>SPK Prioritas Perbaikan Fitur SIAT — Universitas Negeri Gorontalo</span>
+                <span>Metode TOPSIS &middot; 103 Responden Kuesioner</span>
+            </footer>
         </div>
-    </main>
-</div>
+</main>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    // Menu hamburger dashboard (layar ≤640px): buka/tutup daftar menu di bilah atas.
-    var sbToggle = document.querySelector('.nav-toggle');
-    var sidebar = document.querySelector('.sidebar');
-    if (sbToggle && sidebar) {
-        sbToggle.addEventListener('click', function () {
-            var open = sidebar.classList.toggle('nav-open');
-            sbToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-    }
     // Buka modal dari tombol [data-modal-open="id-dialog"].
     document.querySelectorAll('[data-modal-open]').forEach(function (btn) {
         btn.addEventListener('click', function () {
