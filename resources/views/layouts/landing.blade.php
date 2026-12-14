@@ -263,8 +263,10 @@
         .nav-cta-mobile { display:none; }
         .table-wrap { -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
         @media (max-width: 860px) {
-            .brand { min-width:0; }
-            .brand-name, .brand-sub { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; }
+            .brand { min-width:0; flex:1 1 auto; }
+            .brand-mark { flex:0 0 auto; }
+            .brand-name { white-space:normal; overflow:visible; line-height:1.15; display:block; }
+            .brand-sub { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; }
             /* Tombol masuk tetap terlihat di bilah atas, tidak tersembunyi di panel menu */
             .nav-cta-mobile { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.5rem .9rem; flex:0 0 auto; }
             .nav-links a.btn { display:none; }
@@ -273,7 +275,7 @@
         }
         @media (max-width: 640px) {
             .brand-sub { display:none; }
-            .brand-name { font-size:.9rem; }
+            .brand-name { font-size:.85rem; }
             .brand-mark { width:34px; height:34px; flex-basis:34px; }
             .hero { padding:2.2rem 0 2rem; }
             .hero-eyebrow, .eyebrow { letter-spacing:.09em; font-size:.72rem; }
