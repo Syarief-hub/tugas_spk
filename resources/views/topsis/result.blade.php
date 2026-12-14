@@ -193,13 +193,20 @@
         </div>
     @endif
 
+    @php
+        $csvCriteria = $criteria->map(fn ($c) => ['code' => $c->code, 'name' => $c->name, 'attribute' => $c->attribute, 'weight' => (float) $c->weight])->values();
+        $csvAlternatives = $alternatives->map(fn ($a) => ['code' => $a->code, 'name' => $a->name])->values();
+        $csvMatrix = $result['decision_matrix'];
+        $csvDistances = $result['distances'];
+        $csvRanking = $result['ranking'];
+    @endphp
     <script>
     (function () {
-        var criteria = @json($criteria->map(fn ($c) => ['code' => $c->code, 'name' => $c->name, 'attribute' => $c->attribute, 'weight' => (float) $c->weight])->values());
-        var alternatives = @json($alternatives->map(fn ($a) => ['code' => $a->code, 'name' => $a->name])->values());
-        var decisionMatrix = @json($result['decision_matrix']);
-        var distances = @json($result['distances']);
-        var ranking = @json($result['ranking']);
+        var criteria = @json($csvCriteria);
+        var alternatives = @json($csvAlternatives);
+        var decisionMatrix = @json($csvMatrix);
+        var distances = @json($csvDistances);
+        var ranking = @json($csvRanking);
 
         function cell(value) {
             var text = String(value === null || value === undefined ? '' : value);
