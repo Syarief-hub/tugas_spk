@@ -33,7 +33,8 @@
         .appbar-inner { max-width:1180px; margin:0 auto; padding:.7rem 1.8rem; display:flex; align-items:center; gap:1rem; }
         .btn-back { flex:0 0 auto; display:inline-flex; align-items:center; gap:.35rem; padding:.42rem .75rem; border:1px solid var(--border); border-radius:.55rem; background:var(--surface); color:var(--muted); text-decoration:none; font-weight:700; font-size:.88rem; transition:background .15s ease, color .15s ease; }
         .btn-back:hover { background:var(--surface-2); color:var(--accent); }
-        .brand { display:flex; gap:.65rem; align-items:center; min-width:0; }
+        .brand { display:flex; gap:.65rem; align-items:center; min-width:0; text-decoration:none; }
+        .brand:hover .brand-name { color:var(--accent); }
         .brand-mark {
             width:40px; height:40px; flex:0 0 40px; border-radius:.65rem;
             background:var(--accent); color:#fff;
@@ -239,8 +240,7 @@
 <div class="appbar-wrap">
     <header class="appbar">
         <div class="appbar-inner">
-            <a class="btn-back" href="{{ route('home') }}">&larr; Beranda</a>
-            <div class="brand">
+            <a class="brand" href="{{ route('home') }}" title="Kembali ke Beranda">
                 <div class="brand-mark">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
                 </div>
@@ -248,10 +248,7 @@
                     <div class="brand-name">Aplikasi SPK TOPSIS SIAT</div>
                     <div class="brand-sub">Universitas Negeri Gorontalo &middot; Kelompok 3 SI-A</div>
                 </div>
-            </div>
-            <div class="appbar-actions">
-                <a class="btn btn-sm" href="{{ route('topsis.index') }}">Lihat Hasil TOPSIS</a>
-            </div>
+            </a>
         </div>
     </header>
     <nav class="tabs" aria-label="Navigasi aplikasi">
@@ -287,7 +284,7 @@
 
             <footer class="foot">
                 <span>SPK Prioritas Perbaikan Fitur SIAT — Universitas Negeri Gorontalo</span>
-                <span>Metode TOPSIS &middot; 103 Responden Kuesioner</span>
+                <span>Metode TOPSIS &middot; 103 Responden Kuesioner &middot; <a href="{{ route('home') }}">&larr; Kembali ke Beranda</a></span>
             </footer>
         </div>
 </main>
