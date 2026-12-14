@@ -14,8 +14,8 @@
             <p class="sub">Seluruh angka di halaman ini dihitung oleh mesin TOPSIS Python dan ditampilkan langkah demi langkah.</p>
         </div>
         <div class="actions">
-            <button class="btn btn-ghost" type="button" id="btn-export-csv">Unduh CSV</button>
-            <button class="btn" type="button" id="btn-print-report">Cetak Laporan</button>
+            <button class="btn btn-ghost" type="button" id="btn-print-report">Cetak Laporan</button>
+            <button class="btn" type="button" id="btn-export-csv">Unduh CSV</button>
         </div>
     </div>
 
@@ -28,8 +28,8 @@
 
     @if ($top)
         <div class="stats">
-            <div class="stat">
-                <div class="label">Peringkat 1</div>
+            <div class="stat stat-priority">
+                <div class="label">Prioritas #1 Saat Ini</div>
                 <div class="value" style="font-size:1.35rem">{{ $altByCode[$top['code']]->name ?? $top['name'] }}</div>
                 <div class="hint">{{ $top['code'] }} &middot; prioritas perbaikan pertama</div>
             </div>
@@ -164,7 +164,7 @@
                     @foreach ($result['ranking'] as $row)
                         <tr class="{{ $row['rank'] === 1 ? 'row-top' : '' }}">
                             <td><span class="rank rank-{{ $row['rank'] <= 3 ? $row['rank'] : 'x' }}">{{ $row['rank'] }}</span></td>
-                            <td><span class="chip">{{ $row['code'] }}</span> <strong>{{ $altByCode[$row['code']]->name ?? $row['name'] }}</strong></td>
+                            <td><span class="chip">{{ $row['code'] }}</span> <strong>{{ $altByCode[$row['code']]->name ?? $row['name'] }}</strong>@if ($row['rank'] === 1) <span class="badge badge-priority">Prioritas Utama</span>@endif</td>
                             <td class="num">{{ $fmt($result['distances'][$row['code']]['d_plus']) }}</td>
                             <td class="num">{{ $fmt($result['distances'][$row['code']]['d_minus']) }}</td>
                             <td>

@@ -6,62 +6,63 @@
     <title>@yield('title', 'Beranda') — SPK SIAT TOPSIS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             color-scheme: light;
-            --bg:#eef1f5; --surface:#ffffff; --surface-2:#f6f8fa;
-            --text:#17222e; --muted:#5b6b7c; --border:#d9dfe7;
-            --accent:#1e40af; --accent-strong:#1e3a8a; --accent-soft:#dbeafe; --on-accent:#ffffff;
-            --danger:#b91c1c; --danger-soft:#fdecec;
-            --benefit-bg:#dcfce7; --benefit-fg:#15803d;
-            --cost-bg:#fdf0e2; --cost-fg:#8a5410;
-            --gold:#b8860b; --gold-bg:#fbf3d5;
-            --success-bg:#e5f4ea; --success-fg:#14532d;
-            --warn-bg:#fef3c7; --warn-fg:#7c5410;
-            --shadow:0 1px 3px rgba(16,24,40,.08);
+            --bg:#F5FBF8; --surface:#FFFFFF; --surface-2:#F0F7F3;
+            --text:#171D1B; --muted:#3F4946; --faint:#6B7674; --border:#DDE5E1; --border-strong:#BFC9C5;
+            --accent:#00635A; --accent-strong:#004A43; --accent-container:#008378; --accent-soft:#D9EFE9; --on-accent:#FFFFFF;
+            --magenta:#B61B4B; --magenta-soft:#FDECEF; --magenta-container:#FFD9E1;
+            --danger:#BA1A1A; --danger-soft:#FDECEA;
+            --benefit-bg:#D9EFE9; --benefit-fg:#00635A;
+            --cost-bg:#FEF3C7; --cost-fg:#92400E;
+            --success-bg:#D9EFE9; --success-fg:#004A43;
+            --warn-bg:#FEF3C7; --warn-fg:#92400E;
+            --shadow:0 1px 2px rgba(23,29,27,.05);
+            --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
         }
         * { box-sizing: border-box; }
         body { margin:0; font-family:'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
         h1, h2, h3 { letter-spacing:-0.02em; }
         a { color:var(--accent); }
 
-        /* ===== Struktur dashboard: sidebar navy + konten ===== */
+        /* ===== Struktur dashboard: sidebar teal sangat gelap + konten ===== */
         .layout { display:flex; min-height:100vh; }
         .sidebar {
-            width:256px; flex:0 0 256px; color:#dbe4f3;
-            background:linear-gradient(180deg, #16233f 0%, #0f1c33 100%);
+            width:256px; flex:0 0 256px; color:#D9EFE9;
+            background:#06302B;
             padding:1.1rem .9rem;
             position:sticky; top:0; height:100vh; display:flex; flex-direction:column; gap:1rem;
         }
         .brand { display:flex; gap:.65rem; align-items:center; padding:.2rem .4rem .9rem; border-bottom:1px solid rgba(255,255,255,.12); }
         .brand-mark {
             width:40px; height:40px; flex:0 0 40px; border-radius:.65rem;
-            background:linear-gradient(135deg, #3b82f6, #1e40af); color:#fff;
+            background:var(--accent-container); color:#fff;
             display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.8rem; letter-spacing:.02em;
-            box-shadow:0 4px 12px rgba(0,0,0,.35);
+            box-shadow:none;
         }
         .brand-name { font-weight:800; line-height:1.25; font-size:.95rem; color:#fff; }
-        .brand-sub { color:#93a7c9; font-size:.75rem; }
+        .brand-sub { color:#9FC4BB; font-size:.75rem; }
         .nav { display:flex; flex-direction:column; gap:.25rem; }
-        .nav-label { font-size:.7rem; text-transform:uppercase; letter-spacing:.08em; color:#7e93b8; padding:.4rem .55rem .2rem; }
+        .nav-label { font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:#7FA79D; padding:.4rem .55rem .2rem; }
         .nav a {
             display:flex; align-items:center; gap:.6rem; padding:.55rem .6rem; border-radius:.55rem;
-            color:#c6d3e8; text-decoration:none; font-weight:600; font-size:.92rem;
+            color:#C4DDD6; text-decoration:none; font-weight:600; font-size:.92rem;
             transition:background .15s ease, color .15s ease;
         }
         .nav a svg { width:18px; height:18px; flex:0 0 18px; }
         .nav a:hover { background:rgba(255,255,255,.08); color:#fff; }
-        .nav a.active { background:rgba(59,130,246,.25); color:#fff; box-shadow:inset 3px 0 0 #60a5fa; }
+        .nav a.active { background:rgba(0,131,120,.35); color:#fff; box-shadow:inset 3px 0 0 #2DD4BF; }
         /* Tombol hamburger dashboard (hanya tampil di layar sangat sempit) */
         .nav-toggle { display:none; align-items:center; gap:.5rem; margin-left:auto; min-height:44px; padding:.5rem .8rem; border-radius:.55rem; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08); color:#fff; font:inherit; font-weight:700; font-size:.9rem; cursor:pointer; }
-        .sidebar-foot { margin-top:auto; color:#93a7c9; font-size:.75rem; line-height:1.5; padding:.6rem .4rem 0; border-top:1px solid rgba(255,255,255,.12); }
-        .sidebar-foot strong { color:#dbe4f3; }
+        .sidebar-foot { margin-top:auto; color:#9FC4BB; font-size:.75rem; line-height:1.5; padding:.6rem .4rem 0; border-top:1px solid rgba(255,255,255,.12); }
+        .sidebar-foot strong { color:#D9EFE9; }
         .main { flex:1; min-width:0; padding:0 1.8rem 2.5rem; }
         .content { max-width:1060px; margin:0 auto; }
 
         /* ===== Bilah atas aplikasi (breadcrumb + aksi cepat) ===== */
-        .topbar { position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.75rem 0; margin-bottom:1.2rem; background:rgba(238,241,245,.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+        .topbar { position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.75rem 0; margin-bottom:1.2rem; background:rgba(245,251,248,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
         .crumbs { color:var(--muted); font-size:.85rem; font-weight:600; }
         .crumbs strong { color:var(--text); }
         .topbar-actions { display:flex; gap:.6rem; align-items:center; }
@@ -81,8 +82,9 @@
         .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:1rem; margin-bottom:1.1rem; }
         .stat { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:1rem 1.1rem; box-shadow:var(--shadow); transition:transform .15s ease, box-shadow .15s ease; }
         .stat:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(16,24,40,.10); }
-        .stat .label { color:var(--muted); font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+        .stat .label { color:var(--faint); font-size:.74rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; }
         .stat .value { font-size:1.9rem; font-weight:800; margin:.25rem 0 .1rem; font-variant-numeric:tabular-nums; }
+        .stat .value.mono, td.num, th.num, .chip, .rank { font-family:var(--mono); }
         .stat .hint { color:var(--muted); font-size:.82rem; }
         .steps { counter-reset:step; list-style:none; margin:0; padding:0; display:grid; gap:.7rem; }
         .steps li { display:flex; gap:.8rem; align-items:flex-start; }
@@ -103,7 +105,10 @@
         tbody tr:hover { background:var(--accent-soft); }
         tfoot th { background:var(--surface-2); border-bottom:none; }
         td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
-        .row-top { background:var(--gold-bg) !important; font-weight:600; }
+        .row-top { background:var(--magenta-soft) !important; font-weight:600; }
+        .badge-priority { background:var(--magenta); color:#fff; }
+        .stat-priority { background:var(--magenta-soft); border-color:var(--magenta-container); }
+        .stat-priority .label, .stat-priority .value { color:var(--magenta); }
 
         /* ===== Lencana & chip ===== */
         .badge { display:inline-block; padding:.14rem .55rem; border-radius:999px; font-size:.76rem; font-weight:700; white-space:nowrap; }
@@ -113,15 +118,16 @@
         .badge-warn { background:var(--warn-bg); color:var(--warn-fg); }
         .chip { display:inline-block; padding:.14rem .5rem; border-radius:.45rem; background:var(--surface-2); border:1px solid var(--border); font-weight:700; font-size:.85rem; font-variant-numeric:tabular-nums; }
         .rank { display:inline-flex; width:28px; height:28px; border-radius:50%; align-items:center; justify-content:center; font-weight:800; background:var(--surface-2); border:1px solid var(--border); font-variant-numeric:tabular-nums; }
-        .rank-1 { background:var(--gold); border-color:var(--gold); color:#fff; }
-        .rank-2 { background:#9aa7b4; border-color:#9aa7b4; color:#fff; }
-        .rank-3 { background:#b07d4f; border-color:#b07d4f; color:#fff; }
+        .rank-1 { background:var(--magenta); border-color:var(--magenta); color:#fff; }
+        .rank-2 { background:var(--accent-container); border-color:var(--accent-container); color:#fff; }
+        .rank-3 { background:var(--faint); border-color:var(--faint); color:#fff; }
         .vbar { height:8px; border-radius:99px; background:var(--surface-2); border:1px solid var(--border); overflow:hidden; min-width:90px; }
-        .vbar > span { display:block; height:100%; background:linear-gradient(90deg, var(--accent), #3b82f6); }
+        .vbar > span { display:block; height:100%; background:var(--accent); }
+        tr.row-top .vbar > span { background:var(--magenta); }
 
         /* ===== Tombol & formulir ===== */
         .btn { display:inline-block; background:var(--accent); color:var(--on-accent); border:1px solid var(--accent); padding:.55rem 1.05rem; border-radius:.55rem; cursor:pointer; font-weight:700; font-size:.92rem; text-decoration:none; transition:transform .15s ease, box-shadow .15s ease, filter .15s ease; }
-        .btn:hover { filter:brightness(1.07); transform:translateY(-1px); box-shadow:0 6px 16px rgba(30,64,175,.22); }
+        .btn:hover { filter:brightness(1.07); transform:translateY(-1px); box-shadow:0 6px 16px rgba(0,99,90,.22); }
         .btn-ghost { background:var(--surface); color:var(--text); border:1px solid var(--border); }
         .btn-ghost:hover { background:var(--surface-2); filter:none; box-shadow:0 4px 12px rgba(16,24,40,.10); }
         .btn-danger { background:transparent; color:var(--danger); border:1px solid var(--danger); }
@@ -135,7 +141,7 @@
             width:100%; padding:.5rem .6rem; border:1px solid var(--border); border-radius:.5rem;
             background:var(--surface); color:var(--text); font:inherit;
         }
-        input:focus, select:focus, textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(30,64,175,.15); }
+        input:focus, select:focus, textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(0,99,90,.15); }
         td input { padding:.35rem .45rem; }
         .form-actions { display:flex; gap:.7rem; align-items:center; margin-top:1.2rem; }
 
@@ -199,7 +205,7 @@
             .table-wrap thead th:first-child { background:var(--surface-2); z-index:2; }
             .table-wrap tbody tr:nth-child(even) td:first-child { background:var(--surface-2); }
             .table-wrap tbody tr:hover td:first-child { background:var(--accent-soft); }
-            .table-wrap tr.row-top td:first-child { background:var(--gold-bg); }
+            .table-wrap tr.row-top td:first-child { background:var(--magenta-soft); }
             /* Sel matriks tetap nyaman diisi dari ponsel */
             td input { min-width:88px; min-height:42px; padding:.45rem .5rem; }
             /* Bilah nilai V menyempit agar kolom peringkat tetap terbaca */
@@ -250,8 +256,8 @@
         <div class="brand">
             <div class="brand-mark">SPK</div>
             <div>
-                <div class="brand-name">Prioritas Perbaikan Fitur SIAT</div>
-                <div class="brand-sub">Sistem Pendukung Keputusan · TOPSIS</div>
+                <div class="brand-name">Aplikasi SPK TOPSIS SIAT</div>
+                <div class="brand-sub">Universitas Negeri Gorontalo &middot; Kelompok 3 SI-A</div>
             </div>
             <button class="nav-toggle" type="button" aria-label="Buka menu dashboard" aria-expanded="false">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -316,7 +322,7 @@
 
             @yield('content')
 
-            <footer class="foot">SPK Prioritas Perbaikan Fitur SIAT — metode TOPSIS (Technique for Order of Preference by Similarity to Ideal Solution).</footer>
+            <footer class="foot">SPK Prioritas Perbaikan Fitur SIAT — Universitas Negeri Gorontalo &middot; Metode TOPSIS</footer>
         </div>
     </main>
 </div>

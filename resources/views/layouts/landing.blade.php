@@ -6,21 +6,22 @@
     <title>@yield('title', 'Beranda') — SPK SIAT TOPSIS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             color-scheme: light;
-            --bg:#ffffff; --bg-soft:#f2f5f7; --surface:#ffffff; --surface-2:#f6f8fa;
-            --text:#17222e; --muted:#5b6b7c; --border:#d9dfe7;
-            --accent:#1e40af; --accent-strong:#1e3a8a; --accent-soft:#dbeafe; --on-accent:#ffffff;
-            --danger:#b91c1c;
-            --benefit-bg:#dcfce7; --benefit-fg:#15803d;
-            --cost-bg:#fdf0e2; --cost-fg:#8a5410;
-            --gold:#b8860b; --gold-bg:#fbf3d5;
-            --success-bg:#e5f4ea; --success-fg:#14532d;
-            --warn-bg:#fef3c7; --warn-fg:#7c5410;
-            --shadow:0 1px 3px rgba(16,24,40,.08);
-            --shadow-lg:0 10px 30px rgba(16,24,40,.12);
+            --bg:#F5FBF8; --bg-soft:#EDF5F1; --surface:#FFFFFF; --surface-2:#F0F7F3;
+            --text:#171D1B; --muted:#3F4946; --faint:#6B7674; --border:#DDE5E1; --border-strong:#BFC9C5;
+            --accent:#00635A; --accent-strong:#004A43; --accent-container:#008378; --accent-soft:#D9EFE9; --on-accent:#FFFFFF;
+            --magenta:#B61B4B; --magenta-soft:#FDECEF; --magenta-container:#FFD9E1;
+            --danger:#BA1A1A;
+            --benefit-bg:#D9EFE9; --benefit-fg:#00635A;
+            --cost-bg:#FEF3C7; --cost-fg:#92400E;
+            --success-bg:#D9EFE9; --success-fg:#004A43;
+            --warn-bg:#FEF3C7; --warn-fg:#92400E;
+            --shadow:0 1px 2px rgba(23,29,27,.05);
+            --shadow-lg:0 6px 18px rgba(23,29,27,.08);
+            --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
         }
         * { box-sizing: border-box; }
         /* Lenis: jangan pakai scroll-behavior smooth di html, karena berbenturan dengan Lenis. */
@@ -34,14 +35,13 @@
         .wrap { max-width:1100px; margin:0 auto; padding:0 1.2rem; }
 
         /* ===== Navbar atas ===== */
-        .topnav { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.86); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--border); transition:box-shadow .25s ease; }
-        .topnav::before { content:""; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--accent) 0%, #38bdf8 50%, var(--accent) 100%); }
-        .topnav.scrolled { box-shadow:0 8px 28px rgba(16,24,40,.12); }
+        .topnav { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--border); transition:box-shadow .25s ease; }
+        .topnav.scrolled { box-shadow:0 4px 14px rgba(23,29,27,.08); }
         .topnav .wrap { display:flex; align-items:center; gap:1.4rem; padding-top:.7rem; padding-bottom:.7rem; }
         .brand { display:flex; gap:.6rem; align-items:center; text-decoration:none; color:var(--text); margin-right:auto; }
         .brand-mark {
-            width:38px; height:38px; flex:0 0 38px; border-radius:.6rem; background:linear-gradient(135deg, var(--accent-strong), var(--accent) 55%, #3b82f6); color:var(--on-accent);
-            display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.78rem; box-shadow:0 4px 12px rgba(30,64,175,.35);
+            width:38px; height:38px; flex:0 0 38px; border-radius:.6rem; background:var(--accent); color:var(--on-accent);
+            display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.78rem; box-shadow:none;
             transition:transform .2s ease;
         }
         .brand:hover .brand-mark { transform:rotate(-6deg) scale(1.06); }
@@ -53,8 +53,8 @@
         .nav-links a:not(.btn)::after { content:""; position:absolute; left:0; right:0; bottom:-2px; height:2px; border-radius:2px; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .25s ease; }
         .nav-links a:not(.btn):hover { color:var(--accent-strong); }
         .nav-links a:not(.btn):hover::after { transform:scaleX(1); }
-        .nav-links a.btn { color:var(--on-accent); box-shadow:0 4px 14px rgba(30,64,175,.28); transition:transform .2s ease, box-shadow .2s ease, filter .2s ease; }
-        .nav-links a.btn:hover { transform:translateY(-1px); box-shadow:0 8px 20px rgba(30,64,175,.35); }
+        .nav-links a.btn { color:var(--on-accent); box-shadow:none; transition:transform .2s ease, box-shadow .2s ease, filter .2s ease; }
+        .nav-links a.btn:hover { transform:translateY(-1px); box-shadow:0 4px 12px rgba(0,99,90,.25); }
 
         /* ===== Tombol hamburger (hanya tampil di layar sempit) ===== */
         .nav-toggle { display:none; width:44px; height:44px; flex:0 0 44px; padding:0; border:1px solid var(--border); border-radius:.55rem; background:var(--surface); cursor:pointer; flex-direction:column; align-items:center; justify-content:center; gap:5px; }
@@ -75,26 +75,26 @@
         .badge-cost { background:var(--cost-bg); color:var(--cost-fg); }
         .badge-ok { background:var(--success-bg); color:var(--success-fg); }
         .badge-warn { background:var(--warn-bg); color:var(--warn-fg); }
-        .chip { display:inline-block; padding:.14rem .5rem; border-radius:.45rem; background:var(--surface-2); border:1px solid var(--border); font-weight:700; font-size:.85rem; }
+        .chip { display:inline-block; padding:.14rem .5rem; border-radius:.45rem; background:var(--surface-2); border:1px solid var(--border); font-weight:700; font-size:.85rem; font-family:var(--mono); }
         .rank { display:inline-flex; width:28px; height:28px; flex:0 0 28px; border-radius:50%; align-items:center; justify-content:center; font-weight:800; background:var(--surface-2); border:1px solid var(--border); font-variant-numeric:tabular-nums; }
-        .rank-1 { background:var(--gold); border-color:var(--gold); color:#fff; }
-        .rank-2 { background:#9aa7b4; border-color:#9aa7b4; color:#fff; }
-        .rank-3 { background:#b07d4f; border-color:#b07d4f; color:#fff; }
+        .rank-1 { background:var(--magenta); border-color:var(--magenta); color:#fff; }
+        .rank-2 { background:var(--accent-container); border-color:var(--accent-container); color:#fff; }
+        .rank-3 { background:var(--faint); border-color:var(--faint); color:#fff; }
         .muted { color:var(--muted); }
 
         /* ===== Hero ===== */
-        .hero { background:linear-gradient(180deg, var(--accent-soft), var(--bg)); padding:4rem 0 3rem; }
+        .hero { background:var(--bg); padding:3.6rem 0 3rem; }
         .hero h1 { font-size:2.9rem; line-height:1.12; font-weight:800; letter-spacing:-0.025em; margin:0 0 .9rem; max-width:20ch; }
         .hero p.lead { font-size:1.2rem; color:var(--muted); max-width:62ch; margin:0 0 1.6rem; }
         .hero-cta { display:flex; gap:.8rem; flex-wrap:wrap; margin-bottom:2.2rem; }
         .hero-stats { display:flex; gap:2.2rem; flex-wrap:wrap; }
-        .hero-stats .num { font-size:1.6rem; font-weight:800; font-variant-numeric:tabular-nums; }
+        .hero-stats .num { font-size:1.6rem; font-weight:800; font-family:var(--mono); font-variant-numeric:tabular-nums; }
         .hero-stats .lbl { color:var(--muted); font-size:.85rem; }
 
         /* ===== Bagian ===== */
         section.block { padding:3.2rem 0; }
         section.block.alt { background:var(--bg-soft); }
-        .eyebrow { color:var(--accent-strong); font-weight:800; font-size:.8rem; text-transform:uppercase; letter-spacing:.08em; margin:0 0 .4rem; }
+        .eyebrow { color:var(--accent); font-weight:800; font-size:.78rem; text-transform:uppercase; letter-spacing:.14em; margin:0 0 .4rem; }
         section.block h2 { font-size:1.9rem; font-weight:800; line-height:1.25; margin:0 0 .6rem; }
         section.block .intro { color:var(--muted); max-width:70ch; margin:0 0 1.8rem; }
         .grid-3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1.1rem; }
@@ -113,13 +113,14 @@
         th, td { padding:.55rem .7rem; text-align:left; border-bottom:1px solid var(--border); }
         thead th { background:var(--surface-2); font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); border-bottom:2px solid var(--border); }
         tbody tr:nth-child(even) { background:var(--surface-2); }
-        td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+        td.num, th.num { text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums; }
+        .mono { font-family:var(--mono); font-variant-numeric:tabular-nums; }
 
         /* ===== CTA & footer ===== */
-        .cta { background:var(--accent); color:var(--on-accent); border-radius:1rem; padding:2.2rem 2rem; text-align:center; }
+        .cta { background:#06302B; color:var(--on-accent); border-radius:1rem; padding:2.2rem 2rem; text-align:center; }
         .cta h2 { margin:0 0 .5rem; }
         .cta p { margin:0 0 1.4rem; opacity:.9; }
-        .cta .btn { background:var(--on-accent); color:var(--accent-strong); border-color:var(--on-accent); }
+        .cta .btn { background:var(--on-accent); color:#06302B; border-color:var(--on-accent); }
         .cta .btn-ghost { background:transparent; color:var(--on-accent); border-color:var(--on-accent); }
         footer.site { border-top:1px solid var(--border); padding:2rem 0; color:var(--muted); font-size:.85rem; }
         footer.site .wrap { display:flex; gap:1rem; flex-wrap:wrap; justify-content:space-between; align-items:center; }
@@ -129,7 +130,7 @@
         .alert-error { background:var(--danger-soft, #fdecec); color:var(--danger); border-color:transparent; }
 
         /* ===== Pola Webflow: hero dengan pratinjau produk ===== */
-        .hero-eyebrow { display:inline-block; padding:.3rem .8rem; border-radius:999px; background:var(--surface); border:1px solid var(--border); color:var(--accent-strong); font-weight:700; font-size:.8rem; margin-bottom:1rem; box-shadow:var(--shadow); }
+        .hero-eyebrow { display:inline-block; color:var(--accent); font-weight:800; font-size:.78rem; text-transform:uppercase; letter-spacing:.14em; margin-bottom:1rem; }
         .hero-preview { margin-top:2.6rem; background:var(--surface); border:1px solid var(--border); border-radius:1rem; box-shadow:var(--shadow-lg); overflow:hidden; text-align:left; }
         .preview-bar { display:flex; align-items:center; gap:.6rem; background:var(--surface-2); border-bottom:1px solid var(--border); padding:.6rem .9rem; }
         .preview-dot { width:11px; height:11px; border-radius:50%; background:var(--border); }
@@ -169,6 +170,31 @@
         .quote-card blockquote { font-size:1.25rem; font-weight:700; line-height:1.5; margin:0 0 .8rem; }
         .quote-card blockquote::before { content:"\201C"; color:var(--accent); font-size:2.2rem; line-height:0; vertical-align:-.35em; margin-right:.15rem; }
         .quote-card cite { color:var(--muted); font-style:normal; font-size:.9rem; }
+
+
+        /* ===== Gaya Stitch: hero dua kolom, kartu ringkasan, sorot prioritas ===== */
+        .hero-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:2.4rem; align-items:center; }
+        .summary-card { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:1.3rem 1.4rem; box-shadow:var(--shadow-lg); }
+        .summary-card h3 { margin:0 0 .15rem; font-size:1.05rem; font-weight:800; }
+        .summary-card .sub { color:var(--faint); font-size:.85rem; margin:0 0 1rem; }
+        .summary-grid { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+        .summary-box { background:var(--surface-2); border:1px solid var(--border); border-radius:.7rem; padding:.85rem 1rem; }
+        .summary-box.wide { grid-column:1 / -1; }
+        .summary-box .lbl { color:var(--faint); font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; }
+        .summary-box .num { font-family:var(--mono); font-size:1.7rem; font-weight:700; color:var(--accent); line-height:1.25; }
+        .summary-box .cap { color:var(--muted); font-size:.82rem; }
+        .badge-priority { background:var(--magenta); color:#fff; }
+        tr.row-top td { background:var(--magenta-soft); }
+        .card-warn { border-top:3px solid var(--magenta); }
+        .card-solution { border-top:3px solid var(--accent); }
+        .alt-list { display:grid; gap:.8rem; }
+        .alt-card { display:flex; gap:.9rem; align-items:flex-start; background:var(--surface); border:1px solid var(--border); border-radius:.8rem; padding:1rem 1.1rem; box-shadow:var(--shadow); }
+        .alt-card h3 { margin:0 0 .2rem; font-size:1rem; font-weight:700; }
+        .alt-card p { margin:0; color:var(--muted); font-size:.92rem; }
+        .split { display:grid; grid-template-columns:1fr 1.15fr; gap:1.4rem; align-items:start; }
+        @media (max-width: 860px) {
+            .hero-grid, .split { grid-template-columns:1fr; }
+        }
 
         /* ===== Tampilan mobile: breakpoint bertingkat ===== */
         @media (max-width: 860px) {
@@ -238,17 +264,16 @@
         <a class="brand" href="{{ route('home') }}">
             <span class="brand-mark">SPK</span>
             <span>
-                <span class="brand-name">SPK Prioritas Perbaikan Fitur SIAT</span><br>
-                <span class="brand-sub">Sistem Pendukung Keputusan · TOPSIS</span>
+                <span class="brand-name">SPK TOPSIS SIAT</span><br>
+                <span class="brand-sub">Universitas Negeri Gorontalo</span>
             </span>
         </a>
         <nav class="nav-links" id="nav-links">
-            <a href="#tentang">Tentang</a>
-            <a href="#metode">Metode</a>
-            <a href="#fitur">Fitur</a>
+            <a href="#masalah">Masalah</a>
             <a href="#cara-kerja">Cara Kerja</a>
-            <a href="{{ route('topsis.index') }}">Hasil TOPSIS</a>
-            <a class="btn" href="{{ route('criteria.index') }}">Buka Aplikasi</a>
+            <a href="#kriteria-alternatif">Kriteria &amp; Alternatif</a>
+            <a href="#hasil-peringkat">Hasil Peringkat</a>
+            <a class="btn" href="{{ route('criteria.index') }}">Masuk ke Aplikasi</a>
         </nav>
         <button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-links">
             <span></span><span></span><span></span>
@@ -269,8 +294,8 @@
 
 <footer class="site">
     <div class="wrap">
-        <span><strong>SPK Prioritas Perbaikan Fitur SIAT</strong> — metode TOPSIS, dihitung oleh Python, ditampilkan oleh Laravel.</span>
-        <span>Tugas Besar Sistem Pendukung Keputusan</span>
+        <span><strong>Sistem Pendukung Keputusan Prioritas Perbaikan Fitur SIAT</strong> — Universitas Negeri Gorontalo</span>
+        <span>Tugas Besar SPK &middot; Kelompok 3 SI-A</span>
     </div>
 </footer>
 
